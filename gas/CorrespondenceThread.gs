@@ -164,8 +164,17 @@ function ctReport() {
   var badEvent = events.filter(function (r) { return r.event && CT_EVENTS_.indexOf(r.event) === -1; })
                        .map(function (r) { return r.event_id; });
 
+  var layout = {};
+  CT_TABS_.forEach(function (spec) {
+    var sh = ss.getSheetByName(spec.name);
+    if (!sh) { layout[spec.name] = 'MISSING'; return; }
+    var rows = sh.getRange(1, 1, 8, 1).getValues().map(function (r) { return String(r[0]).slice(0, 42); });
+    layout[spec.name] = rows.map(function (v, i) { return (i + 1) + ':' + v; }).filter(function (x) { return x.split(':')[1]; });
+  });
+
   return {
     status: 'ok',
+    layout: layout,
     counts: { matters: matters.length, events: events.length, edges: edges.length },
     orphan_events: orphanEvents,
     unevidenced_events: unevidenced,
