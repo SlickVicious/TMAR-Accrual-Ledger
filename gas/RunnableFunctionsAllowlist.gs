@@ -45,6 +45,9 @@
  */
 
 var RUNNABLE_FUNCTIONS_ = {
+  // Correspondence thread — additive tabs; creates only what is missing, edits no data
+  'createCorrespondenceTabs': createCorrespondenceTabs,
+  'ctReport': ctReport,
   // Formatting — visual/reversible, not financially destructive
   'menuApplyAllFormatting': menuApplyAllFormatting,
   'menuRefreshTabColors': menuRefreshTabColors,

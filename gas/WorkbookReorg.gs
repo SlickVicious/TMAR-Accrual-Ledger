@@ -13,6 +13,7 @@ var HUB_SECTIONS_ = [
   ['Tax & 1099',          ['Schedule A', '📄 Tax Forms', '1099 Filings', 'CPA Questions']],
   ['Contacts & Accounts', ['Contacts', 'Website Accounts', 'Business Obligations', 'Subscriptions & Services']],
   ['Mailings & Authority',['Proof of Mailing', 'Tab 5 — Minutes & Resolutions O']],
+  ['Correspondence Thread',['Matters', 'Matter Events', 'Correspondence Edges']],
   ['Trust Instruments',   ['📜 Trustee Resolutions', '📦 Asset Transfer Log', 'Valuations']],
   ['Documents',           ['Document Inventory', 'Document Registry', 'AppScripts Canvas & Workflow Board']],
   ['Reference',           ['AppScripts', 'Script Executions']]
