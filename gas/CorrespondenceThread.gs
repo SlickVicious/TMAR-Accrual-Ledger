@@ -74,8 +74,21 @@ var CT_EVENTS_ = ['drafted', 'executed', 'assembled', 'posted', 'delivered', 'ac
                   'answered', 'closed', 'reopened'];
 var CT_HEADER_ROW_ = 5;   // rows 1-3 title band, row 4 spacer, row 5 headers, data from row 6
 
+/**
+ * The workbook is opened BY ID, never via getActiveSpreadsheet(). This script is container-bound
+ * to the RETIRED pre-cutover workbook (1k6J2s0x…, renamed TMAR_PreCutover_Original_20261021), so
+ * getActiveSpreadsheet() creates tabs in a file nobody reads. Every SyncCenter writer resolves the
+ * system of record through TMAR_SPREADSHEET_ID_; do the same here.
+ */
+var CT_BOOK_ID_ = '1aj86dabbSV5lcK-RvGvjBi98RsmgTM8To9AD2X9ks1k';
+
+function ctBook_() {
+  var id = (typeof TMAR_SPREADSHEET_ID_ !== 'undefined' && TMAR_SPREADSHEET_ID_) ? TMAR_SPREADSHEET_ID_ : CT_BOOK_ID_;
+  return SpreadsheetApp.openById(id);
+}
+
 function createCorrespondenceTabs() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = ctBook_();
   var created = [], exists = [], out = [];
 
   CT_TABS_.forEach(function (spec) {
@@ -127,7 +140,7 @@ function ctStyle_(sh, spec) {
 
 /** Read-only coherence report. Names orphans, never edits. */
 function ctReport() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = ctBook_();
   var matters = ctRows_(ss, 'Matters');
   var events = ctRows_(ss, 'Matter Events');
   var edges = ctRows_(ss, 'Correspondence Edges');
