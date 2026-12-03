@@ -4,7 +4,7 @@
 > This file is the machine-readable snapshot of the *current* TMAR reality that other
 > docs are reconciled against. When code changes, re-run the extractor and re-scan docs.
 
-**Generated:** 2026-11-29
+**Generated:** 2026-12-02
 **App:** `TMAR-Accrual-Ledger.html` — 4,185,448 bytes (~4.19 MB), 61,722 lines
 **Title:** TMAR Universal Accrual Ledger
 
@@ -12,7 +12,7 @@
 
 ## 1. Workbook (Google Sheets)
 
-34 visible tabs across 10 HUB sections (`gas/WorkbookReorg.gs` → `HUB_SECTIONS_` maps 36 entries; 2 of them ship hidden by design — `AppScripts`, `Script Executions` — and `regenerateHubIndex_` skips hidden sheets):
+34 visible tabs across 11 HUB sections (`gas/WorkbookReorg.gs` → `HUB_SECTIONS_` maps 39 entries; 2 of them ship hidden by design — `AppScripts`, `Script Executions` — and `regenerateHubIndex_` skips hidden sheets):
 
 | Section | Tabs |
 |---|---|
@@ -23,13 +23,14 @@
 | Tax & 1099 | Schedule A · 📄 Tax Forms · 1099 Filings · CPA Questions |
 | Contacts & Accounts | Contacts · Website Accounts · Business Obligations · Subscriptions & Services |
 | Mailings & Authority | Proof of Mailing · Tab 5 — Minutes & Resolutions O |
+| Correspondence Thread | Matters · Matter Events · Correspondence Edges |
 | Trust Instruments | 📜 Trustee Resolutions · 📦 Asset Transfer Log · Valuations |
 | Documents | Document Inventory · Document Registry · AppScripts Canvas & Workflow Board |
 | Reference | AppScripts *(hidden by design)* · Script Executions *(hidden by design)* |
 
 NOTE: every figure above beyond the section map is workbook runtime state, not derivable
  from the repo.
- `listWorkbookTabs` on 2026-11-23 returned 43 tabs: 34 visible + 9 hidden — matching the 34 mapped entries that are not hidden by design.
+ `listWorkbookTabs` on 2026-11-23 returned 43 tabs: 34 visible + 9 hidden — matching the 37 mapped entries that are not hidden by design.
  `regenerateHubIndex_` writes the index from `HUB_SECTIONS_`, skipping hidden sheets, and now
  reports any disagreement on the sheet itself (red tab + `⚠ SECTION-MAP DRIFT` block) and in
  the `rebuildHubIndex` response: a section entry whose sheet is missing or unexpectedly hidden,
@@ -45,10 +46,10 @@ NOTE: every figure above beyond the section map is workbook runtime state, not d
 
 ---
 
-## 3. Runnable function allowlist — 31 functions
+## 3. Runnable function allowlist — 33 functions
 
 
-`menuApplyAllFormatting, menuRefreshTabColors, menuRefreshDataValidation, menuRefreshConditionalFmt, menuRefreshFilters, menuRefreshHeaderProtection, applyAllEnhancements, menuApplyLegendBlocks, menuApplyFinePrint, menuApplyPartyColors, runFormattingHealthAudit, fixAllFormattingIssues, diagnoseLegendAndAttribution, calculateDNI, viewTrialBalance, viewOverdueTasks, viewUpcomingTasks, refreshComplianceSheet, refreshDocumentList, populateValidationSheet, refreshDashboard, exportToPdf, runFullGapScan, scanCurrentTab, generateCPAMeetingPrep, populateAppScriptsInventory, refreshAppScriptsHealth, createRegisterSummaryTab, createExecutiveDashboardTab, importSyrinaAutoLoan, removeMisplacedKiaLedgerRow_`
+`createCorrespondenceTabs, ctReport, menuApplyAllFormatting, menuRefreshTabColors, menuRefreshDataValidation, menuRefreshConditionalFmt, menuRefreshFilters, menuRefreshHeaderProtection, applyAllEnhancements, menuApplyLegendBlocks, menuApplyFinePrint, menuApplyPartyColors, runFormattingHealthAudit, fixAllFormattingIssues, diagnoseLegendAndAttribution, calculateDNI, viewTrialBalance, viewOverdueTasks, viewUpcomingTasks, refreshComplianceSheet, refreshDocumentList, populateValidationSheet, refreshDashboard, exportToPdf, runFullGapScan, scanCurrentTab, generateCPAMeetingPrep, populateAppScriptsInventory, refreshAppScriptsHealth, createRegisterSummaryTab, createExecutiveDashboardTab, importSyrinaAutoLoan, removeMisplacedKiaLedgerRow_`
 
 ---
 
