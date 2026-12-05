@@ -97,14 +97,18 @@ var RUNNABLE_FUNCTIONS_ = {
   'importSyrinaAutoLoan': importSyrinaAutoLoan,
 
   // One-off cleanup: delete the Kia row misplaced into the sub-ledger 'Ledgers' tab (2026-11-11)
-  'removeMisplacedKiaLedgerRow_': removeMisplacedKiaLedgerRow_
+  'removeMisplacedKiaLedgerRow_': removeMisplacedKiaLedgerRow_,
+
+  // Document Registry — additive only, refuses existing IDs and paths.
+  // Args: (rows, {dryRun, force}). See DocumentRegistryWrite.gs.
+  'registerDocumentRows': registerDocumentRows
 };
 
 /**
  * Runs an allowlisted function and reports what happened, without letting an
  * exception (e.g. from getUi()) escape as an opaque platform error page.
  */
-function runAllowlistedFunction_(functionName) {
+function runAllowlistedFunction_(functionName, args) {
   if (!RUNNABLE_FUNCTIONS_.hasOwnProperty(functionName)) {
     return {
       status: 'error',
@@ -114,7 +118,7 @@ function runAllowlistedFunction_(functionName) {
     };
   }
   try {
-    var result = RUNNABLE_FUNCTIONS_[functionName]();
+    var result = RUNNABLE_FUNCTIONS_[functionName].apply(null, Array.isArray(args) ? args : []);
     return { status: 'ok', action: 'runFunction', function: functionName, result: (result === undefined ? null : result) };
   } catch (err) {
     var msg = err.message || String(err);

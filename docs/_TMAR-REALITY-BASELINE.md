@@ -4,7 +4,7 @@
 > This file is the machine-readable snapshot of the *current* TMAR reality that other
 > docs are reconciled against. When code changes, re-run the extractor and re-scan docs.
 
-**Generated:** 2026-12-02
+**Generated:** 2026-12-05
 **App:** `TMAR-Accrual-Ledger.html` — 4,185,448 bytes (~4.19 MB), 61,722 lines
 **Title:** TMAR Universal Accrual Ledger
 
@@ -46,10 +46,10 @@ NOTE: every figure above beyond the section map is workbook runtime state, not d
 
 ---
 
-## 3. Runnable function allowlist — 33 functions
+## 3. Runnable function allowlist — 34 functions
 
 
-`createCorrespondenceTabs, ctReport, menuApplyAllFormatting, menuRefreshTabColors, menuRefreshDataValidation, menuRefreshConditionalFmt, menuRefreshFilters, menuRefreshHeaderProtection, applyAllEnhancements, menuApplyLegendBlocks, menuApplyFinePrint, menuApplyPartyColors, runFormattingHealthAudit, fixAllFormattingIssues, diagnoseLegendAndAttribution, calculateDNI, viewTrialBalance, viewOverdueTasks, viewUpcomingTasks, refreshComplianceSheet, refreshDocumentList, populateValidationSheet, refreshDashboard, exportToPdf, runFullGapScan, scanCurrentTab, generateCPAMeetingPrep, populateAppScriptsInventory, refreshAppScriptsHealth, createRegisterSummaryTab, createExecutiveDashboardTab, importSyrinaAutoLoan, removeMisplacedKiaLedgerRow_`
+`createCorrespondenceTabs, ctReport, menuApplyAllFormatting, menuRefreshTabColors, menuRefreshDataValidation, menuRefreshConditionalFmt, menuRefreshFilters, menuRefreshHeaderProtection, applyAllEnhancements, menuApplyLegendBlocks, menuApplyFinePrint, menuApplyPartyColors, runFormattingHealthAudit, fixAllFormattingIssues, diagnoseLegendAndAttribution, calculateDNI, viewTrialBalance, viewOverdueTasks, viewUpcomingTasks, refreshComplianceSheet, refreshDocumentList, populateValidationSheet, refreshDashboard, exportToPdf, runFullGapScan, scanCurrentTab, generateCPAMeetingPrep, populateAppScriptsInventory, refreshAppScriptsHealth, createRegisterSummaryTab, createExecutiveDashboardTab, importSyrinaAutoLoan, removeMisplacedKiaLedgerRow_, registerDocumentRows`
 
 ---
 

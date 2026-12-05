@@ -1610,7 +1610,7 @@ function doPost(e) {
         if (!payload.functionName || typeof payload.functionName !== 'string') {
           return errorResponse_('runFunction requires a "functionName" field');
         }
-        return jsonResponse_(runAllowlistedFunction_(payload.functionName));
+        return jsonResponse_(runAllowlistedFunction_(payload.functionName, payload.args));
       }
 
       case 'applyVisualStandard':

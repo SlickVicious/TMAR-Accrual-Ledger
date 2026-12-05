@@ -32,14 +32,7 @@ function onEditDocumentRegistry_(e) {
   const docIdCell = sheet.getRange(row, 1);
   if (!docIdCell.getValue()) {
     const colAVals = sheet.getRange(1, 1, sheet.getMaxRows(), 1).getValues().flat();
-    let lastDocNum = 0;
-    for (const v of colAVals) {
-      if (/^DOC-\d{4,}$/.test(String(v))) {
-        const n = parseInt(String(v).slice(4), 10);
-        if (n > lastDocNum) lastDocNum = n;
-      }
-    }
-    docIdCell.setValue('DOC-' + String(lastDocNum + 1).padStart(4, '0'));
+    docIdCell.setValue('DOC-' + String(nextDocNumber_(colAVals) + 1).padStart(4, '0'));
   }
 
   // ── 2. Auto-stamp Scan Date (col J) if blank ─────────────────────────────
@@ -51,6 +44,44 @@ function onEditDocumentRegistry_(e) {
                   String(today.getDate()).padStart(2, '0');
     scanDateCell.setValue(iso);
   }
+}
+
+// ── Numbering ─────────────────────────────────────────────────────────────────
+
+/**
+ * Highest number in the operative DOC-XXXX series.
+ *
+ * The registry carries a handful of IDs minted under an older numbering scheme
+ * that sit thousands of numbers above the live series (DOC-6231, DOC-6232).
+ * A plain max() over column A treats those as the high-water mark and jumps the
+ * series by ~2,400.
+ *
+ * The series is identified by continuity, not by magnitude: a candidate counts
+ * as its head only when the three numbers below it are present in the registry.
+ * The strays fail that test (6232 has 6231 next to it but no 6230, and 6231 has
+ * nothing below it); the live head passes it.
+ *
+ * The earlier band-membership test — highest thousand-band holding at least ten
+ * IDs — returned the right answer only while the series stayed inside a band it
+ * already filled. On the mint after DOC-3999 it returned 3999 again and would
+ * have issued DOC-4000 repeatedly until band 4 held ten entries. Continuity has
+ * no boundary to cross.
+ */
+function nextDocNumber_(vals) {
+  const nums = [];
+  for (const v of vals) {
+    const s = String(v || '').trim();
+    if (/^DOC-\d{4,}$/.test(s)) nums.push(parseInt(s.slice(4), 10));
+  }
+  if (!nums.length) return 0;
+
+  const set = new Set(nums);
+  const desc = [...set].sort((a, b) => b - a);
+
+  for (const m of desc) {
+    if (set.has(m - 1) && set.has(m - 2) && set.has(m - 3)) return m;
+  }
+  return desc[0];
 }
 
 // ── Installer ─────────────────────────────────────────────────────────────────
