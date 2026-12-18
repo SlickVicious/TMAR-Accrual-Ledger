@@ -109,7 +109,7 @@ The application serves four primary functions:
 
 1. **Full-spectrum accrual accounting.** Double-entry journal, chart of accounts, accounts receivable, accounts payable, bank reconciliation, asset depreciation, payroll, invoicing, budgeting, and multi-entity consolidation — all in one place.
 2. **Trust and estate management.** A dedicated ledger, dashboard, and reporting module for managing trust assets, distributions, and fiduciary records under GAAP.
-3. **Tax form preparation and estimation.** Fillable, auto-calculating versions of IRS Forms 1040, 1041, 1041-ES, 1120, 990, Schedule C, and the full 1099 series (A, B, C, INT, DIV, R, NEC, MISC). The Tax Estimator aggregates 1099 data from those forms automatically.
+3. **Tax form preparation and estimation.** Fillable, auto-calculating versions of IRS Forms 1040, 1041, 1041-ES, 1040-X, 1041-V, 1096, 1120, 990, Schedule C, and the full 1099 series (A, B, C, INT, DIV, R, NEC, MISC). The Tax Estimator aggregates 1099 data from those forms automatically.
 4. **AI legal and financial analysis.** The E2ZERO Agent Platform provides access to eleven specialized AI agents — Legal Expert, Tax Expert, Trust Specialist, Corporation Specialist, Arbitration Specialist, Research Analyst, Accounting Expert, Code Expert, Creative Writer, HTML Architect, and General Assistant — all powered by the SYPHER Protocol with the HARD_LOCK enforcement layer.
 
 ### Who it is for
@@ -226,7 +226,7 @@ The primary navigation is a horizontally scrolling tab bar below the header. Tab
 
 **Group 4 — Tax and Compliance**
 
-- **Tax Filings** — IRS form preparation (1040, 1041, 1120, 990, 1099 series, Schedule C)
+- **Tax Filings** — IRS form preparation (1040, 1041, 1040-X, 1041-V, 1096, 1120, 990, 1099 series, Schedule C)
 - **Tax Estimator** — Aggregate 1099 data into a tax estimate
 - **Schedule A Detail** — Itemized deduction worksheet
 
@@ -515,6 +515,9 @@ After clicking the **Tax Filings** tab, a card grid presents the available form 
 - **Form 1040** — Individual Income Tax Return. Full income section (Lines 1a–8), adjustments to income, standard vs. itemized deduction selector, and tax computation using current-year tax tables.
 - **Form 1040-ES** — Individual Estimated Tax. Four-quarter payment schedule.
 - **Schedule C** — Profit or Loss from Business. Income, COGS, operating expenses, and home office deduction (with toggle for regular vs. simplified method).
+- **Form 1040-X** — Amended U.S. Individual Income Tax Return. Enter original and corrected amounts for AGI, deductions, taxable income, tax, credits, and payments; the difference column, net change in tax/payments, and amount owed or refund calculate automatically. Includes a reason code and explanation field.
+- **Form 1041-V** — Payment Voucher for Estates and Trusts. Captures estate/trust identity, EIN, fiduciary, tax year, amount paid, date paid, and check/money order number.
+- **Form 1096** — Annual Summary and Transmittal of U.S. Information Returns. Filer information plus form counts and total amounts reported for the 1099 series (A, B, C, DIV, INT, MISC, NEC, OID, PATR, R), with auto-calculated totals.
 - **Form 1099-A** — Acquisition or Abandonment of Secured Property
 - **Form 1099-B** — Proceeds from Broker and Barter Exchange
 - **Form 1099-C** — Cancellation of Debt

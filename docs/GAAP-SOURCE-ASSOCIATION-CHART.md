@@ -111,7 +111,7 @@ switchMainTab(tabName)
 │                      └── generateStatements(): Trial Balance, Income Statement, Balance Sheet
 │
 ├── filings ─────────→ updateFilingsList()
-│                      └── Shows 7 filing type cards (1120, 990, 1041, 1041-ES, 1040, 1040-ES, SchC)
+│                      └── Shows filing type cards (1120, 990, 1041, 1041-ES, 1040, 1040-ES, SchC, 3115, 1040X, 1041-V, 1096, and the 1099 series A/B/C/INT/DIV/R/NEC/MISC)
 │                          └── selectFilingType(type) → shows specific form
 │
 ├── reports ─────────→ updateReports()
@@ -244,7 +244,7 @@ switchMainTab(tabName)
 
 ### 4.9 Tax Filings Tab
 
-#### Filing Type Selector (7 cards)
+#### Filing Type Selector (cards grid)
 
 | Card | data-filing | Handler | Shows Form |
 |---|---|---|---|
@@ -255,6 +255,11 @@ switchMainTab(tabName)
 | Form 1040 (Individual) | `1040` | `selectFilingType('1040')` | `#form1040` |
 | Form 1040-ES (Est. Tax) | `1040-ES` | `selectFilingType('1040-ES')` | `#form1040ES` |
 | Schedule C (Self-Emp) | `SchC` | `selectFilingType('SchC')` | `#formSchC` |
+| Form 3115 (Accounting Method) | `3115` | `selectFilingType('3115')` | `#form3115` |
+| Form 1040-X (Amended) | `1040X` | `selectFilingType('1040X')` | `#form1040X` |
+| Form 1041-V (Payment Voucher) | `1041-V` | `selectFilingType('1041-V')` | `#form1041V` |
+| Form 1096 (Transmittal) | `1096` | `selectFilingType('1096')` | `#form1096` |
+| Form 1099 series | `1099-A` … `1099-MISC` | `selectFilingType('1099-X')` | `#form1099X` |
 
 #### Per-Form Buttons
 
@@ -273,6 +278,9 @@ switchMainTab(tabName)
 | **1040-ES** | Calculate | `calculate1040ES()` | Quarterly estimated based on prior year or current estimate |
 | **SchC** | Calculate | `calculateSchC()` | Gross − COGS − Expenses = Net Profit, SE Tax (15.3% of 92.35%) |
 | **SchC** | Home Office | `calcHomeOffice()` | Simplified ($5/sqft, max 300) or regular method |
+| **1040X** | Calculate | `calculate1040X()` | Original vs. corrected differences, net change in tax/payments, amount owed or refund |
+| **1041-V** | Calculate | `calculate1041V()` | Displays formatted amount paid |
+| **1096** | Calculate | `calculate1096()` | Totals form counts and amounts reported across the 1099 table |
 
 ### 4.10 Reports Tab
 
@@ -739,6 +747,9 @@ switchMainTab(tabName)
 | `calculate1040()` | Form 1040 | Individual graduated brackets (4 filing statuses) | 10%/12%/22%/24%/32%/35%/37% |
 | `calculate1040ES()` | Form 1040-ES | Annual ÷ 4 = quarterly | Same as 1040 |
 | `calculateSchC()` | Schedule C | Gross − COGS − Expenses = Net Profit, SE = 15.3% of 92.35% of net | SE Tax: 12.4% SS (up to $168,600) + 2.9% Medicare |
+| `calculate1040X()` | Form 1040-X | Original vs. corrected difference column, net change in tax/payments, amount owed/refund | — |
+| `calculate1041V()` | Form 1041-V | Formats amount paid on the payment voucher | — |
+| `calculate1096()` | Form 1096 | Totals form counts and amounts reported for the 1099 series | — |
 | `calcHomeOffice()` | Schedule C | Simplified: $5/sqft × sqft (max 300) or Regular: % of expenses | — |
 | `calcCorpTax(income)` | Helper | 21% flat rate calculation | 21% |
 | `calcFA()` | Financial Assets | Award + Expense → allocation at tax rate | User-defined rate |

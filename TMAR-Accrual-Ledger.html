@@ -1497,6 +1497,26 @@
             </div>
           </div>
 
+          <!-- Form 1040-X - Amended Individual Return -->
+          <div onclick="selectFilingType('1040X')" class="filing-card glass-card p-6 rounded-xl border-2 border-transparent" data-filing="1040X">
+            <div class="text-4xl mb-3">✏️</div>
+            <h3 class="text-lg font-bold text-red-400">Form 1040-X</h3>
+            <p class="text-sm text-gray-400 mt-2">Amended U.S. Individual Income Tax Return</p>
+            <div class="mt-3">
+              <span class="status-badge bg-red-500/20 text-red-400">Amended</span>
+            </div>
+          </div>
+
+          <!-- Form 1041-V - Payment Voucher -->
+          <div onclick="selectFilingType('1041-V')" class="filing-card glass-card p-6 rounded-xl border-2 border-transparent" data-filing="1041-V">
+            <div class="text-4xl mb-3">💵</div>
+            <h3 class="text-lg font-bold text-emerald-400">Form 1041-V</h3>
+            <p class="text-sm text-gray-400 mt-2">Payment Voucher for Estates and Trusts</p>
+            <div class="mt-3">
+              <span class="status-badge bg-emerald-500/20 text-emerald-400">Payment</span>
+            </div>
+          </div>
+
           <!-- Form 1040 - Individual -->
           <div onclick="selectFilingType('1040')" class="filing-card glass-card p-6 rounded-xl border-2 border-transparent" data-filing="1040">
             <div class="text-4xl mb-3">👤</div>
@@ -1543,6 +1563,16 @@
               <div class="h-px flex-1 bg-gradient-to-r from-transparent via-gray-600 to-transparent"></div>
               <span class="text-sm font-bold text-gray-400 uppercase tracking-wider">📑 1099 Information Returns</span>
               <div class="h-px flex-1 bg-gradient-to-r from-transparent via-gray-600 to-transparent"></div>
+            </div>
+          </div>
+
+          <!-- Form 1096 - Annual Summary and Transmittal -->
+          <div onclick="selectFilingType('1096')" class="filing-card glass-card p-6 rounded-xl border-2 border-transparent" data-filing="1096">
+            <div class="text-4xl mb-3">📮</div>
+            <h3 class="text-lg font-bold text-amber-400">Form 1096</h3>
+            <p class="text-sm text-gray-400 mt-2">Annual Summary and Transmittal of U.S. Information Returns</p>
+            <div class="mt-3">
+              <span class="status-badge bg-amber-500/20 text-amber-400">Transmittal</span>
             </div>
           </div>
 
@@ -3971,6 +4001,389 @@
         </form>
       </div>
 
+      <!-- Form 1040-X - Amended Individual Income Tax Return -->
+      <div id="form1040X" class="filing-form glass-card p-6 rounded-xl hidden">
+        <div class="filing-header rounded-t-xl p-4 -m-6 mb-6">
+          <h2 class="text-2xl font-bold flex items-center gap-3">
+            <span class="text-4xl">✏️</span>
+            Form 1040-X — Amended U.S. Individual Income Tax Return
+          </h2>
+          <p class="text-sm text-gray-400 mt-2">Amends a previously filed Form 1040 / 1040-SR / 1040-NR</p>
+        </div>
+        <div style="background:linear-gradient(135deg,rgba(16,185,129,.12),rgba(59,130,246,.08));border:1px solid rgba(16,185,129,.3);border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:.8rem;color:#94a3b8;line-height:1.5;">
+          <span style="color:#10b981;font-weight:700;">📋 IRS FORM REFERENCE:</span> Enter the ORIGINAL amount and the CORRECTED amount for each line. The difference column, net change, and resulting refund or balance due calculate automatically. Column A = original, Column C = corrected.
+        </div>
+        <form id="form1040XForm" class="space-y-6">
+          <!-- Taxpayer Information -->
+          <div class="border border-gray-600 rounded-lg p-4">
+            <h3 class="text-lg font-semibold text-red-400 mb-4">👤 Taxpayer Information</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm text-gray-400 mb-1">Taxpayer Name</label>
+                <input type="text" name="name1040X" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" placeholder="Full name as shown on original return">
+              </div>
+              <div>
+                <label class="block text-sm text-gray-400 mb-1">SSN / ITIN</label>
+                <input type="text" name="ssn1040X" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" placeholder="XXX-XX-XXXX">
+              </div>
+              <div>
+                <label class="block text-sm text-gray-400 mb-1">Tax Year Being Amended</label>
+                <input type="number" name="taxYear1040X" min="2000" max="2099" value="2025" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white">
+              </div>
+              <div>
+                <label class="block text-sm text-gray-400 mb-1">Filing Status</label>
+                <select name="filingStatus1040X" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white">
+                  <option value="Single">Single</option>
+                  <option value="Married Filing Jointly">Married Filing Jointly</option>
+                  <option value="Married Filing Separately">Married Filing Separately</option>
+                  <option value="Head of Household">Head of Household</option>
+                  <option value="Qualifying Surviving Spouse">Qualifying Surviving Spouse</option>
+                </select>
+              </div>
+              <div class="md:col-span-2">
+                <label class="block text-sm text-gray-400 mb-1">Address</label>
+                <input type="text" name="address1040X" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" placeholder="Street address">
+              </div>
+              <div>
+                <label class="block text-sm text-gray-400 mb-1">City</label>
+                <input type="text" name="city1040X" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" placeholder="City">
+              </div>
+              <div>
+                <label class="block text-sm text-gray-400 mb-1">State / ZIP</label>
+                <div class="flex gap-2">
+                  <input type="text" name="state1040X" maxlength="2" class="w-20 bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" placeholder="ST">
+                  <input type="text" name="zip1040X" class="flex-1 bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" placeholder="ZIP Code">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Income and Tax Worksheet -->
+          <div class="border border-gray-600 rounded-lg p-4">
+            <h3 class="text-lg font-semibold text-red-400 mb-4">📊 Income, Tax &amp; Payments (Original vs. Corrected)</h3>
+            <div class="overflow-x-auto">
+              <table class="min-w-full border-collapse">
+                <thead>
+                  <tr class="bg-gray-700">
+                    <th class="border border-gray-600 px-3 py-2 text-left text-sm">Line</th>
+                    <th class="border border-gray-600 px-3 py-2 text-right text-sm">A. Original Amount</th>
+                    <th class="border border-gray-600 px-3 py-2 text-right text-sm">C. Corrected Amount</th>
+                    <th class="border border-gray-600 px-3 py-2 text-right text-sm">Difference</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="border border-gray-600 px-3 py-2 text-sm">1. Adjusted Gross Income</td>
+                    <td class="border border-gray-600 px-2 py-1"><input type="number" step="0.01" name="agiOrig1040X" oninput="calculate1040X()" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white text-right" placeholder="0.00"></td>
+                    <td class="border border-gray-600 px-2 py-1"><input type="number" step="0.01" name="agiCorr1040X" oninput="calculate1040X()" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white text-right" placeholder="0.00"></td>
+                    <td class="border border-gray-600 px-2 py-1"><input type="number" step="0.01" name="agiDiff1040X" id="agiDiff1040X" readonly class="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-emerald-400 text-right" placeholder="0.00"></td>
+                  </tr>
+                  <tr>
+                    <td class="border border-gray-600 px-3 py-2 text-sm">2. Deductions</td>
+                    <td class="border border-gray-600 px-2 py-1"><input type="number" step="0.01" name="dedOrig1040X" oninput="calculate1040X()" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white text-right" placeholder="0.00"></td>
+                    <td class="border border-gray-600 px-2 py-1"><input type="number" step="0.01" name="dedCorr1040X" oninput="calculate1040X()" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white text-right" placeholder="0.00"></td>
+                    <td class="border border-gray-600 px-2 py-1"><input type="number" step="0.01" name="dedDiff1040X" id="dedDiff1040X" readonly class="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-emerald-400 text-right" placeholder="0.00"></td>
+                  </tr>
+                  <tr>
+                    <td class="border border-gray-600 px-3 py-2 text-sm">3. Taxable Income</td>
+                    <td class="border border-gray-600 px-2 py-1"><input type="number" step="0.01" name="tiOrig1040X" oninput="calculate1040X()" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white text-right" placeholder="0.00"></td>
+                    <td class="border border-gray-600 px-2 py-1"><input type="number" step="0.01" name="tiCorr1040X" oninput="calculate1040X()" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white text-right" placeholder="0.00"></td>
+                    <td class="border border-gray-600 px-2 py-1"><input type="number" step="0.01" name="tiDiff1040X" id="tiDiff1040X" readonly class="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-emerald-400 text-right" placeholder="0.00"></td>
+                  </tr>
+                  <tr>
+                    <td class="border border-gray-600 px-3 py-2 text-sm">4. Tax</td>
+                    <td class="border border-gray-600 px-2 py-1"><input type="number" step="0.01" name="taxOrig1040X" oninput="calculate1040X()" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white text-right" placeholder="0.00"></td>
+                    <td class="border border-gray-600 px-2 py-1"><input type="number" step="0.01" name="taxCorr1040X" oninput="calculate1040X()" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white text-right" placeholder="0.00"></td>
+                    <td class="border border-gray-600 px-2 py-1"><input type="number" step="0.01" name="taxDiff1040X" id="taxDiff1040X" readonly class="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-emerald-400 text-right" placeholder="0.00"></td>
+                  </tr>
+                  <tr>
+                    <td class="border border-gray-600 px-3 py-2 text-sm">5. Credits</td>
+                    <td class="border border-gray-600 px-2 py-1"><input type="number" step="0.01" name="credOrig1040X" oninput="calculate1040X()" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white text-right" placeholder="0.00"></td>
+                    <td class="border border-gray-600 px-2 py-1"><input type="number" step="0.01" name="credCorr1040X" oninput="calculate1040X()" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white text-right" placeholder="0.00"></td>
+                    <td class="border border-gray-600 px-2 py-1"><input type="number" step="0.01" name="credDiff1040X" id="credDiff1040X" readonly class="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-emerald-400 text-right" placeholder="0.00"></td>
+                  </tr>
+                  <tr>
+                    <td class="border border-gray-600 px-3 py-2 text-sm">6. Payments (withholding + estimated)</td>
+                    <td class="border border-gray-600 px-2 py-1"><input type="number" step="0.01" name="payOrig1040X" oninput="calculate1040X()" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white text-right" placeholder="0.00"></td>
+                    <td class="border border-gray-600 px-2 py-1"><input type="number" step="0.01" name="payCorr1040X" oninput="calculate1040X()" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white text-right" placeholder="0.00"></td>
+                    <td class="border border-gray-600 px-2 py-1"><input type="number" step="0.01" name="payDiff1040X" id="payDiff1040X" readonly class="w-full bg-gray-800 border border-gray-600 rounded-lg px-3 py-2 text-emerald-400 text-right" placeholder="0.00"></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Results -->
+          <div class="border border-gray-600 rounded-lg p-4">
+            <h3 class="text-lg font-semibold text-green-400 mb-4">💰 Amended Result</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-sm text-gray-400 mb-1">Net Change in Tax</label>
+                <input type="number" step="0.01" name="netTax1040X" id="netTax1040X" readonly class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-2 text-emerald-400 font-bold text-right" placeholder="0.00">
+              </div>
+              <div>
+                <label class="block text-sm text-gray-400 mb-1">Net Change in Payments</label>
+                <input type="number" step="0.01" name="netPay1040X" id="netPay1040X" readonly class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-2 text-emerald-400 font-bold text-right" placeholder="0.00">
+              </div>
+              <div>
+                <label class="block text-sm text-gray-400 mb-1">Amount You Owe / Refund (+ owes / - refund)</label>
+                <input type="number" step="0.01" name="netDue1040X" id="netDue1040X" readonly class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-2 text-amber-400 font-bold text-right" placeholder="0.00">
+              </div>
+            </div>
+          </div>
+
+          <!-- Reason for Amending -->
+          <div class="border border-gray-600 rounded-lg p-4">
+            <h3 class="text-lg font-semibold text-purple-400 mb-4">📝 Reason for Amending</h3>
+            <div class="grid grid-cols-1 gap-4">
+              <div>
+                <label class="block text-sm text-gray-400 mb-1">Reason Code</label>
+                <select name="reasonCode1040X" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white">
+                  <option value="A">A — Math error</option>
+                  <option value="B">B — Deductions or credits</option>
+                  <option value="C">C — Income items</option>
+                  <option value="D">D — Filing status</option>
+                  <option value="E">E — Other</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm text-gray-400 mb-1">Explanation of Changes</label>
+                <textarea name="explanation1040X" rows="3" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" placeholder="Explain the changes and the authority relied upon"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <button type="button" onclick="calculate1040X()" class="bg-green-500 hover:bg-green-600 text-black px-6 py-3 rounded-lg font-bold">🧮 Calculate</button>
+            <button type="button" onclick="saveFiling('1040X')" class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-bold">💾 Save Filing</button>
+            <button type="button" onclick="exportFiling('1040X')" class="bg-purple-500 hover:bg-purple-600 text-white px-6 py-3 rounded-lg font-bold">📄 Export Data</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Form 1041-V - Payment Voucher for Estates and Trusts -->
+      <div id="form1041V" class="filing-form glass-card p-6 rounded-xl hidden">
+        <div class="filing-header rounded-t-xl p-4 -m-6 mb-6">
+          <h2 class="text-2xl font-bold flex items-center gap-3">
+            <span class="text-4xl">💵</span>
+            Form 1041-V — Payment Voucher for Estates and Trusts
+          </h2>
+          <p class="text-sm text-gray-400 mt-2">Voucher remitted with payment of tax due on Form 1041</p>
+        </div>
+        <div style="background:linear-gradient(135deg,rgba(16,185,129,.12),rgba(59,130,246,.08));border:1px solid rgba(16,185,129,.3);border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:.8rem;color:#94a3b8;line-height:1.5;">
+          <span style="color:#10b981;font-weight:700;">📋 IRS FORM REFERENCE:</span> Complete the name, EIN, tax year, and amount paid. Attach the voucher to the check or money order and mail to the address in the Form 1041 instructions.
+        </div>
+        <form id="form1041VForm" class="space-y-6">
+          <!-- Trust/Estate Information -->
+          <div class="border border-gray-600 rounded-lg p-4">
+            <h3 class="text-lg font-semibold text-emerald-400 mb-4">🏛️ Estate or Trust Information</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm text-gray-400 mb-1">Name of Estate or Trust</label>
+                <input type="text" name="trustName1041V" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" placeholder="Name of estate or trust">
+              </div>
+              <div>
+                <label class="block text-sm text-gray-400 mb-1">EIN</label>
+                <input type="text" name="ein1041V" pattern="[0-9]{2}-[0-9]{7}" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" placeholder="XX-XXXXXXX">
+              </div>
+              <div>
+                <label class="block text-sm text-gray-400 mb-1">Fiduciary Name</label>
+                <input type="text" name="fiduciaryName1041V" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" placeholder="Fiduciary name">
+              </div>
+              <div>
+                <label class="block text-sm text-gray-400 mb-1">Tax Year</label>
+                <input type="number" name="taxYear1041V" min="2000" max="2099" value="2025" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white">
+              </div>
+              <div class="md:col-span-2">
+                <label class="block text-sm text-gray-400 mb-1">Address</label>
+                <input type="text" name="address1041V" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" placeholder="Street address">
+              </div>
+              <div>
+                <label class="block text-sm text-gray-400 mb-1">City</label>
+                <input type="text" name="city1041V" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" placeholder="City">
+              </div>
+              <div>
+                <label class="block text-sm text-gray-400 mb-1">State / ZIP</label>
+                <div class="flex gap-2">
+                  <input type="text" name="state1041V" maxlength="2" class="w-20 bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" placeholder="ST">
+                  <input type="text" name="zip1041V" class="flex-1 bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" placeholder="ZIP Code">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment Details -->
+          <div class="border border-gray-600 rounded-lg p-4">
+            <h3 class="text-lg font-semibold text-emerald-400 mb-4">💵 Payment Details</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-sm text-gray-400 mb-1">Amount Paid ($)</label>
+                <input type="number" step="0.01" min="0" name="amountPaid1041V" oninput="calculate1041V()" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" placeholder="0.00">
+              </div>
+              <div>
+                <label class="block text-sm text-gray-400 mb-1">Date Paid</label>
+                <input type="date" name="datePaid1041V" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white">
+              </div>
+              <div>
+                <label class="block text-sm text-gray-400 mb-1">Check / Money Order Number</label>
+                <input type="text" name="checkNum1041V" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" placeholder="Check or MO number">
+              </div>
+            </div>
+            <div class="mt-4 p-3 bg-gray-700/50 rounded-lg flex justify-between items-center">
+              <span class="font-semibold">Amount Paid:</span>
+              <span class="text-2xl font-bold text-emerald-400" id="result1041V">$0.00</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <button type="button" onclick="calculate1041V()" class="bg-green-500 hover:bg-green-600 text-black px-6 py-3 rounded-lg font-bold">🧮 Calculate</button>
+            <button type="button" onclick="saveFiling('1041-V')" class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-bold">💾 Save Filing</button>
+            <button type="button" onclick="exportFiling('1041-V')" class="bg-purple-500 hover:bg-purple-600 text-white px-6 py-3 rounded-lg font-bold">📄 Export Data</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Form 1096 - Annual Summary and Transmittal of U.S. Information Returns -->
+      <div id="form1096" class="filing-form glass-card p-6 rounded-xl hidden">
+        <div class="filing-header rounded-t-xl p-4 -m-6 mb-6">
+          <h2 class="text-2xl font-bold flex items-center gap-3">
+            <span class="text-4xl">📮</span>
+            Form 1096 — Annual Summary and Transmittal of U.S. Information Returns
+          </h2>
+          <p class="text-sm text-gray-400 mt-2">Transmittal cover sheet accompanying paper 1099 series returns</p>
+        </div>
+        <div style="background:linear-gradient(135deg,rgba(16,185,129,.12),rgba(59,130,246,.08));border:1px solid rgba(16,185,129,.3);border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:.8rem;color:#94a3b8;line-height:1.5;">
+          <span style="color:#10b981;font-weight:700;">📋 IRS FORM REFERENCE:</span> File by January 31 (paper 1099-NEC) or February 28 (paper 1099-MISC/INT/DIV/R). Enter the number of forms and the total amount reported for each 1099 type; totals calculate automatically.
+        </div>
+        <form id="form1096Form" class="space-y-6">
+          <!-- Filer Information -->
+          <div class="border border-gray-600 rounded-lg p-4">
+            <h3 class="text-lg font-semibold text-amber-400 mb-4">🏢 Filer Information</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm text-gray-400 mb-1">Name of Filer</label>
+                <input type="text" name="filerName1096" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" placeholder="Filer / entity name">
+              </div>
+              <div>
+                <label class="block text-sm text-gray-400 mb-1">Filer TIN / EIN</label>
+                <input type="text" name="filerEIN1096" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" placeholder="XX-XXXXXXX">
+              </div>
+              <div class="md:col-span-2">
+                <label class="block text-sm text-gray-400 mb-1">Street Address</label>
+                <input type="text" name="filerAddress1096" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" placeholder="Street address">
+              </div>
+              <div>
+                <label class="block text-sm text-gray-400 mb-1">City</label>
+                <input type="text" name="city1096" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" placeholder="City">
+              </div>
+              <div>
+                <label class="block text-sm text-gray-400 mb-1">State / ZIP</label>
+                <div class="flex gap-2">
+                  <input type="text" name="state1096" maxlength="2" class="w-20 bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" placeholder="ST">
+                  <input type="text" name="zip1096" class="flex-1 bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" placeholder="ZIP Code">
+                </div>
+              </div>
+              <div>
+                <label class="block text-sm text-gray-400 mb-1">Contact Name</label>
+                <input type="text" name="contactName1096" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" placeholder="Contact name">
+              </div>
+              <div>
+                <label class="block text-sm text-gray-400 mb-1">Telephone Number</label>
+                <input type="text" name="contactPhone1096" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" placeholder="(XXX) XXX-XXXX">
+              </div>
+              <div>
+                <label class="block text-sm text-gray-400 mb-1">Tax Year</label>
+                <input type="number" name="taxYear1096" min="2000" max="2099" value="2025" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white">
+              </div>
+            </div>
+          </div>
+
+          <!-- Return Counts -->
+          <div class="border border-gray-600 rounded-lg p-4">
+            <h3 class="text-lg font-semibold text-amber-400 mb-4">📑 Information Returns Transmitted</h3>
+            <div class="overflow-x-auto">
+              <table class="min-w-full border-collapse">
+                <thead>
+                  <tr class="bg-gray-700">
+                    <th class="border border-gray-600 px-3 py-2 text-left text-sm">Form Type</th>
+                    <th class="border border-gray-600 px-3 py-2 text-right text-sm">Number of Forms</th>
+                    <th class="border border-gray-600 px-3 py-2 text-right text-sm">Total Amount Reported ($)</th>
+                  </tr>
+                </thead>
+                <tbody id="form1096Rows">
+                  <tr>
+                    <td class="border border-gray-600 px-3 py-2 text-sm">1099-A</td>
+                    <td class="border border-gray-600 px-2 py-1"><input type="number" min="0" step="1" name="count1096_A" oninput="calculate1096()" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white text-right" placeholder="0"></td>
+                    <td class="border border-gray-600 px-2 py-1"><input type="number" min="0" step="0.01" name="amount1096_A" oninput="calculate1096()" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white text-right" placeholder="0.00"></td>
+                  </tr>
+                  <tr>
+                    <td class="border border-gray-600 px-3 py-2 text-sm">1099-B</td>
+                    <td class="border border-gray-600 px-2 py-1"><input type="number" min="0" step="1" name="count1096_B" oninput="calculate1096()" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white text-right" placeholder="0"></td>
+                    <td class="border border-gray-600 px-2 py-1"><input type="number" min="0" step="0.01" name="amount1096_B" oninput="calculate1096()" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white text-right" placeholder="0.00"></td>
+                  </tr>
+                  <tr>
+                    <td class="border border-gray-600 px-3 py-2 text-sm">1099-C</td>
+                    <td class="border border-gray-600 px-2 py-1"><input type="number" min="0" step="1" name="count1096_C" oninput="calculate1096()" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white text-right" placeholder="0"></td>
+                    <td class="border border-gray-600 px-2 py-1"><input type="number" min="0" step="0.01" name="amount1096_C" oninput="calculate1096()" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white text-right" placeholder="0.00"></td>
+                  </tr>
+                  <tr>
+                    <td class="border border-gray-600 px-3 py-2 text-sm">1099-DIV</td>
+                    <td class="border border-gray-600 px-2 py-1"><input type="number" min="0" step="1" name="count1096_DIV" oninput="calculate1096()" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white text-right" placeholder="0"></td>
+                    <td class="border border-gray-600 px-2 py-1"><input type="number" min="0" step="0.01" name="amount1096_DIV" oninput="calculate1096()" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white text-right" placeholder="0.00"></td>
+                  </tr>
+                  <tr>
+                    <td class="border border-gray-600 px-3 py-2 text-sm">1099-INT</td>
+                    <td class="border border-gray-600 px-2 py-1"><input type="number" min="0" step="1" name="count1096_INT" oninput="calculate1096()" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white text-right" placeholder="0"></td>
+                    <td class="border border-gray-600 px-2 py-1"><input type="number" min="0" step="0.01" name="amount1096_INT" oninput="calculate1096()" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white text-right" placeholder="0.00"></td>
+                  </tr>
+                  <tr>
+                    <td class="border border-gray-600 px-3 py-2 text-sm">1099-MISC</td>
+                    <td class="border border-gray-600 px-2 py-1"><input type="number" min="0" step="1" name="count1096_MISC" oninput="calculate1096()" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white text-right" placeholder="0"></td>
+                    <td class="border border-gray-600 px-2 py-1"><input type="number" min="0" step="0.01" name="amount1096_MISC" oninput="calculate1096()" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white text-right" placeholder="0.00"></td>
+                  </tr>
+                  <tr>
+                    <td class="border border-gray-600 px-3 py-2 text-sm">1099-NEC</td>
+                    <td class="border border-gray-600 px-2 py-1"><input type="number" min="0" step="1" name="count1096_NEC" oninput="calculate1096()" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white text-right" placeholder="0"></td>
+                    <td class="border border-gray-600 px-2 py-1"><input type="number" min="0" step="0.01" name="amount1096_NEC" oninput="calculate1096()" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white text-right" placeholder="0.00"></td>
+                  </tr>
+                  <tr>
+                    <td class="border border-gray-600 px-3 py-2 text-sm">1099-OID</td>
+                    <td class="border border-gray-600 px-2 py-1"><input type="number" min="0" step="1" name="count1096_OID" oninput="calculate1096()" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white text-right" placeholder="0"></td>
+                    <td class="border border-gray-600 px-2 py-1"><input type="number" min="0" step="0.01" name="amount1096_OID" oninput="calculate1096()" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white text-right" placeholder="0.00"></td>
+                  </tr>
+                  <tr>
+                    <td class="border border-gray-600 px-3 py-2 text-sm">1099-PATR</td>
+                    <td class="border border-gray-600 px-2 py-1"><input type="number" min="0" step="1" name="count1096_PATR" oninput="calculate1096()" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white text-right" placeholder="0"></td>
+                    <td class="border border-gray-600 px-2 py-1"><input type="number" min="0" step="0.01" name="amount1096_PATR" oninput="calculate1096()" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white text-right" placeholder="0.00"></td>
+                  </tr>
+                  <tr>
+                    <td class="border border-gray-600 px-3 py-2 text-sm">1099-R</td>
+                    <td class="border border-gray-600 px-2 py-1"><input type="number" min="0" step="1" name="count1096_R" oninput="calculate1096()" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white text-right" placeholder="0"></td>
+                    <td class="border border-gray-600 px-2 py-1"><input type="number" min="0" step="0.01" name="amount1096_R" oninput="calculate1096()" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white text-right" placeholder="0.00"></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="mt-4 p-3 bg-gray-700/50 rounded-lg grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="flex justify-between items-center">
+                <span class="font-semibold">Total Number of Forms:</span>
+                <span class="text-2xl font-bold text-amber-400" id="totalCount1096Display">0</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="font-semibold">Total Amount Reported:</span>
+                <span class="text-2xl font-bold text-amber-400" id="totalAmount1096Display">$0.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <button type="button" onclick="calculate1096()" class="bg-green-500 hover:bg-green-600 text-black px-6 py-3 rounded-lg font-bold">🧮 Calculate</button>
+            <button type="button" onclick="saveFiling('1096')" class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-bold">💾 Save Filing</button>
+            <button type="button" onclick="exportFiling('1096')" class="bg-purple-500 hover:bg-purple-600 text-white px-6 py-3 rounded-lg font-bold">📄 Export Data</button>
+          </div>
+        </form>
+      </div>
+
       <!-- Saved Filings List -->
       <div id="savedFilings" class="glass-card p-6 rounded-xl mt-6">
         <h3 class="text-xl font-bold mb-4">📁 Saved Filings</h3>
@@ -4067,6 +4480,18 @@
             <div class="p-4 bg-sky-500/10 rounded-lg border border-sky-500/30">
               <div class="text-sm text-gray-400">1099-MISC</div>
               <div class="text-2xl font-bold text-sky-400" id="count1099MISC">0</div>
+            </div>
+            <div class="p-4 bg-red-500/10 rounded-lg border border-red-500/30">
+              <div class="text-sm text-gray-400">Form 1040-X</div>
+              <div class="text-2xl font-bold text-red-400" id="count1040X">0</div>
+            </div>
+            <div class="p-4 bg-emerald-500/10 rounded-lg border border-emerald-500/30">
+              <div class="text-sm text-gray-400">Form 1041-V</div>
+              <div class="text-2xl font-bold text-emerald-400" id="count1041V">0</div>
+            </div>
+            <div class="p-4 bg-amber-500/10 rounded-lg border border-amber-500/30">
+              <div class="text-sm text-gray-400">Form 1096</div>
+              <div class="text-2xl font-bold text-amber-400" id="count1096">0</div>
             </div>
           </div>
         </div>
@@ -6624,7 +7049,8 @@
         'SchC': [],
         '3115': [],
         '1099-A': [], '1099-B': [], '1099-C': [], '1099-INT': [],
-        '1099-DIV': [], '1099-R': [], '1099-NEC': [], '1099-MISC': []
+        '1099-DIV': [], '1099-R': [], '1099-NEC': [], '1099-MISC': [],
+        '1040X': [], '1041-V': [], '1096': []
       },
       entities: [{
         id: 'vv',
@@ -6766,6 +7192,14 @@
         if (!ents.some(function (e) { return e && e.id === seed.id; })) {
           ents.push(Object.assign({}, seed));
         }
+      });
+
+      // Ensure every seeded filing-type bucket exists on legacy installs
+      // (defaultAppData.filings is replaced wholesale by saved.filings).
+      data.filings = data.filings || {};
+      var seedFilings = (defaultAppData && defaultAppData.filings) || {};
+      Object.keys(seedFilings).forEach(function(k) {
+        if (!Array.isArray(data.filings[k])) data.filings[k] = [];
       });
 
       return data;
@@ -7055,7 +7489,10 @@ function exportFilingPDF(formType, data) {
         '1040': {title:'Form 1040',sub:'U.S. Individual Income Tax Return'},
         '1040-ES': {title:'Form 1040-ES',sub:'Estimated Tax for Individuals'},
         'SchC': {title:'Schedule C',sub:'Profit or Loss From Business'},
-        '3115': {title:'Form 3115',sub:'Application for Change in Accounting Method'}
+        '3115': {title:'Form 3115',sub:'Application for Change in Accounting Method'},
+        '1040X': {title:'Form 1040-X',sub:'Amended U.S. Individual Income Tax Return'},
+        '1041-V': {title:'Form 1041-V',sub:'Payment Voucher for Estates and Trusts'},
+        '1096': {title:'Form 1096',sub:'Annual Summary and Transmittal of U.S. Information Returns'}
       };
       const info = formTitles[formType] || {title:'Form '+formType,sub:'Internal Revenue Service'};
 
@@ -7669,6 +8106,7 @@ function exportFilingPDF(formType, data) {
       // Map form type to form element ID
       const formIdMap = {
         '1041-ES': 'form1041ES',
+        '1041-V': 'form1041V',
         '1040-ES': 'form1040ES',
         'SchC': 'formSchC',
         '3115': 'form3115'
@@ -8457,10 +8895,68 @@ function exportFilingPDF(formType, data) {
       showAlert(`Rents: $${rents.toFixed(2)}\nRoyalties: $${royalties.toFixed(2)}\nOther Income: $${otherIncome.toFixed(2)}\nFishing Boat: $${fishingBoat.toFixed(2)}\nMedical Payments: $${medicalPayments.toFixed(2)}\nSubstitute Payments: $${substitutePmts.toFixed(2)}\nCrop Insurance: $${cropIns.toFixed(2)}\nAttorney Proceeds: $${attorneyProceeds.toFixed(2)}\n§409A Deferrals: $${s409aDeferrals.toFixed(2)}\nNQ Deferred Comp: $${nqDeferredComp.toFixed(2)}\nTotal Income: $${totalIncome.toFixed(2)}\nFederal Withheld: $${fedWithheld.toFixed(2)}\nNet Income: $${netIncome.toFixed(2)}`, 'Form 1099-MISC Calculation');
     }
 
+
+    // Form 1040-X calculations
+    function calculate1040X() {
+      const form = document.getElementById('form1040XForm');
+      if (!form) return;
+      const v = function(n) { const el = form.querySelector('[name="' + n + '"]'); return parseFloat(el && el.value) || 0; };
+      const pairs = [
+        ['agiOrig1040X', 'agiCorr1040X', 'agiDiff1040X'],
+        ['dedOrig1040X', 'dedCorr1040X', 'dedDiff1040X'],
+        ['tiOrig1040X', 'tiCorr1040X', 'tiDiff1040X'],
+        ['taxOrig1040X', 'taxCorr1040X', 'taxDiff1040X'],
+        ['credOrig1040X', 'credCorr1040X', 'credDiff1040X'],
+        ['payOrig1040X', 'payCorr1040X', 'payDiff1040X']
+      ];
+      pairs.forEach(function(p) {
+        const d = v(p[1]) - v(p[0]);
+        const el = document.getElementById(p[2]);
+        if (el) el.value = d.toFixed(2);
+      });
+      const netTax = (v('taxCorr1040X') - v('credCorr1040X')) - (v('taxOrig1040X') - v('credOrig1040X'));
+      const netPay = v('payCorr1040X') - v('payOrig1040X');
+      const due = netTax - netPay;
+      const elTax = document.getElementById('netTax1040X');
+      const elPay = document.getElementById('netPay1040X');
+      const elDue = document.getElementById('netDue1040X');
+      if (elTax) elTax.value = netTax.toFixed(2);
+      if (elPay) elPay.value = netPay.toFixed(2);
+      if (elDue) elDue.value = due.toFixed(2);
+    }
+
+    // Form 1041-V calculations
+    function calculate1041V() {
+      const form = document.getElementById('form1041VForm');
+      if (!form) return;
+      const amt = parseFloat(form.querySelector('[name="amountPaid1041V"]')?.value) || 0;
+      const el = document.getElementById('result1041V');
+      if (el) el.textContent = '$' + amt.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    }
+
+    // Form 1096 calculations
+    function calculate1096() {
+      const form = document.getElementById('form1096Form');
+      if (!form) return;
+      const codes = ['A','B','C','DIV','INT','MISC','NEC','OID','PATR','R'];
+      let totalCount = 0, totalAmount = 0;
+      codes.forEach(function(c) {
+        const cntEl = form.querySelector('[name="count1096_' + c + '"]');
+        const amtEl = form.querySelector('[name="amount1096_' + c + '"]');
+        totalCount += parseFloat(cntEl && cntEl.value) || 0;
+        totalAmount += parseFloat(amtEl && amtEl.value) || 0;
+      });
+      const elC = document.getElementById('totalCount1096Display');
+      const elA = document.getElementById('totalAmount1096Display');
+      if (elC) elC.textContent = String(totalCount);
+      if (elA) elA.textContent = '$' + totalAmount.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    }
+
     // Save Filing
     function saveFiling(formType) {
       const formIdMap = {
         '1041-ES': 'form1041ESForm',
+        '1041-V': 'form1041VForm',
         '1040-ES': 'form1040ESForm',
         'SchC': 'formSchCForm'
       };
@@ -8632,13 +9128,44 @@ function exportFilingPDF(formType, data) {
       attorneyProceeds1099MISC: 'Gross Proceeds to Attorney (Box 10)',
       s409aDeferrals1099MISC: '§409A Deferrals (Box 12)', fatcaFiling1099MISC: 'FATCA Filing Requirement',
       nqDeferredComp1099MISC: 'Nonqualified Deferred Compensation (Box 14)',
-      state1099MISC: 'State', statePayerId1099MISC: 'State Payer ID', stateIncome1099MISC: 'State Income (Box 17)'
+      state1099MISC: 'State', statePayerId1099MISC: 'State Payer ID', stateIncome1099MISC: 'State Income (Box 17)',
+      // Form 1040-X fields
+      name1040X: 'Taxpayer Name', ssn1040X: 'SSN / ITIN', taxYear1040X: 'Tax Year Being Amended',
+      filingStatus1040X: 'Filing Status', address1040X: 'Address', city1040X: 'City',
+      state1040X: 'State', zip1040X: 'ZIP Code',
+      agiOrig1040X: 'Line 1 - AGI (Original)', agiCorr1040X: 'Line 1 - AGI (Corrected)', agiDiff1040X: 'Line 1 - AGI (Difference)',
+      dedOrig1040X: 'Line 2 - Deductions (Original)', dedCorr1040X: 'Line 2 - Deductions (Corrected)', dedDiff1040X: 'Line 2 - Deductions (Difference)',
+      tiOrig1040X: 'Line 3 - Taxable Income (Original)', tiCorr1040X: 'Line 3 - Taxable Income (Corrected)', tiDiff1040X: 'Line 3 - Taxable Income (Difference)',
+      taxOrig1040X: 'Line 4 - Tax (Original)', taxCorr1040X: 'Line 4 - Tax (Corrected)', taxDiff1040X: 'Line 4 - Tax (Difference)',
+      credOrig1040X: 'Line 5 - Credits (Original)', credCorr1040X: 'Line 5 - Credits (Corrected)', credDiff1040X: 'Line 5 - Credits (Difference)',
+      payOrig1040X: 'Line 6 - Payments (Original)', payCorr1040X: 'Line 6 - Payments (Corrected)', payDiff1040X: 'Line 6 - Payments (Difference)',
+      netTax1040X: 'Net Change in Tax', netPay1040X: 'Net Change in Payments', netDue1040X: 'Amount Owed / Refund',
+      reasonCode1040X: 'Reason Code', explanation1040X: 'Explanation of Changes',
+      // Form 1041-V fields
+      trustName1041V: 'Estate or Trust Name', ein1041V: 'EIN', fiduciaryName1041V: 'Fiduciary Name',
+      taxYear1041V: 'Tax Year', address1041V: 'Address', city1041V: 'City', state1041V: 'State', zip1041V: 'ZIP Code',
+      amountPaid1041V: 'Amount Paid', datePaid1041V: 'Date Paid', checkNum1041V: 'Check / Money Order Number',
+      // Form 1096 fields
+      filerName1096: 'Name of Filer', filerEIN1096: 'Filer TIN / EIN', filerAddress1096: 'Street Address',
+      city1096: 'City', state1096: 'State', zip1096: 'ZIP Code', contactName1096: 'Contact Name',
+      contactPhone1096: 'Telephone Number', taxYear1096: 'Tax Year',
+      count1096_A: '1099-A - Number of Forms', amount1096_A: '1099-A - Total Amount Reported',
+      count1096_B: '1099-B - Number of Forms', amount1096_B: '1099-B - Total Amount Reported',
+      count1096_C: '1099-C - Number of Forms', amount1096_C: '1099-C - Total Amount Reported',
+      count1096_DIV: '1099-DIV - Number of Forms', amount1096_DIV: '1099-DIV - Total Amount Reported',
+      count1096_INT: '1099-INT - Number of Forms', amount1096_INT: '1099-INT - Total Amount Reported',
+      count1096_MISC: '1099-MISC - Number of Forms', amount1096_MISC: '1099-MISC - Total Amount Reported',
+      count1096_NEC: '1099-NEC - Number of Forms', amount1096_NEC: '1099-NEC - Total Amount Reported',
+      count1096_OID: '1099-OID - Number of Forms', amount1096_OID: '1099-OID - Total Amount Reported',
+      count1096_PATR: '1099-PATR - Number of Forms', amount1096_PATR: '1099-PATR - Total Amount Reported',
+      count1096_R: '1099-R - Number of Forms', amount1096_R: '1099-R - Total Amount Reported'
     };
 
     // Export Filing - improved to include ALL fields
     function exportFiling(formType) {
       const formIdMap = {
         '1041-ES': 'form1041ESForm',
+        '1041-V': 'form1041VForm',
         '1040-ES': 'form1040ESForm',
         'SchC': 'formSchCForm'
       };
@@ -8706,13 +9233,17 @@ function exportFilingPDF(formType, data) {
             '1041-ES': 'cyan',
             '1040': 'green',
             '1040-ES': 'teal',
-            'SchC': 'orange'
+            'SchC': 'orange',
+            '1040X': 'red',
+            '1041-V': 'emerald',
+            '1096': 'amber'
           }[formType] || 'gray';
           
           // Get display name from various form fields
-          const displayName = filing.corpName || filing.orgName || filing.trustName || filing.trustNameES || 
-                             filing.firstName1040 && filing.lastName1040 ? `${filing.firstName1040} ${filing.lastName1040}` :
-                             filing.name1040ES || filing.proprietorName || 'Unnamed';
+          const displayName = filing.corpName || filing.orgName || filing.trustName || filing.trustNameES ||
+                             filing.name1040X || filing.trustName1041V || filing.filerName1096 ||
+                             (filing.firstName1040 && filing.lastName1040 ? `${filing.firstName1040} ${filing.lastName1040}` :
+                             (filing.name1040ES || filing.proprietorName || 'Unnamed'));
           
           html += `
             <div class="flex items-center justify-between p-4 bg-gray-700/50 rounded-lg">
@@ -8748,6 +9279,7 @@ function exportFilingPDF(formType, data) {
       
       const formIdMap = {
         '1041-ES': 'form1041ESForm',
+        '1041-V': 'form1041VForm',
         '1040-ES': 'form1040ESForm',
         'SchC': 'formSchCForm'
       };
@@ -8835,6 +9367,9 @@ function exportFilingPDF(formType, data) {
       if (document.getElementById('count1099R')) document.getElementById('count1099R').textContent = (f['1099-R'] || []).length;
       if (document.getElementById('count1099NEC')) document.getElementById('count1099NEC').textContent = (f['1099-NEC'] || []).length;
       if (document.getElementById('count1099MISC')) document.getElementById('count1099MISC').textContent = (f['1099-MISC'] || []).length;
+      if (document.getElementById('count1040X')) document.getElementById('count1040X').textContent = (f['1040X'] || []).length;
+      if (document.getElementById('count1041V')) document.getElementById('count1041V').textContent = (f['1041-V'] || []).length;
+      if (document.getElementById('count1096')) document.getElementById('count1096').textContent = (f['1096'] || []).length;
     }
 
     // =====================================================

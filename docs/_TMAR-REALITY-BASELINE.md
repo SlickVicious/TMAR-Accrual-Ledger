@@ -4,8 +4,8 @@
 > This file is the machine-readable snapshot of the *current* TMAR reality that other
 > docs are reconciled against. When code changes, re-run the extractor and re-scan docs.
 
-**Generated:** 2026-12-05
-**App:** `TMAR-Accrual-Ledger.html` — 4,185,448 bytes (~4.19 MB), 61,722 lines
+**Generated:** 2026-12-17
+**App:** `TMAR-Accrual-Ledger.html` — 4,227,643 bytes (~4.23 MB), 62,257 lines
 **Title:** TMAR Universal Accrual Ledger
 
 ---
