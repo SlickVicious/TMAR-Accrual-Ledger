@@ -140,6 +140,108 @@ a:hover { text-decoration: underline; }
 .stat-sub { font-size: 0.72rem; color: var(--text-dim); margin-top: 0.15rem; }
 
 /* ── Pedigree chart ── */
+.pg-depthbar {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--pg-line);
+  border-radius: 10px;
+  background: var(--pg-bg);
+  color: var(--pg-text);
+  font-size: 12px;
+}
+.pg-db-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.pg-db-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--pg-gold);
+  letter-spacing: 0.02em;
+}
+.pg-db-span {
+  font-size: 11.5px;
+  color: var(--pg-dim);
+}
+.pg-db-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pg-db-pill {
+  appearance: none;
+  font: inherit;
+  font-size: 11.5px;
+  line-height: 1.3;
+  text-align: left;
+  padding: 6px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--pg-line);
+  background: var(--pg-surface);
+  color: var(--pg-text);
+  cursor: pointer;
+  min-width: 96px;
+  flex: 1 1 104px;
+  transition: border-color .15s, background .15s;
+}
+.pg-db-pill:hover { border-color: var(--pg-gold); }
+.pg-db-pill[aria-pressed="true"] {
+  border-color: var(--pg-gold);
+  box-shadow: 0 0 0 1px var(--pg-gold);
+}
+.pg-db-pill.no-open { cursor: default; opacity: .88; }
+.pg-db-g {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--pg-gold);
+}
+.pg-db-yr { font-weight: 400; font-size: 10.5px; color: var(--pg-dim); }
+.pg-db-meta { font-size: 10.8px; color: var(--pg-dim); margin-top: 2px; }
+.pg-db-open { color: var(--pg-bad); font-weight: 500; }
+.pg-db-ok { color: var(--pg-ok); }
+.pg-db-list {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px dashed var(--pg-line);
+  background: var(--pg-surface);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  align-items: center;
+}
+.pg-db-list-lbl {
+  font-size: 11.5px;
+  color: var(--pg-dim);
+  margin-right: 4px;
+}
+.pg-db-jump {
+  font: inherit;
+  font-size: 11.5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--pg-line);
+  background: var(--pg-bg);
+  color: var(--pg-text);
+  cursor: pointer;
+}
+.pg-db-jump:hover { border-color: var(--pg-gold); color: var(--pg-gold); }
+.pg-db-note {
+  margin-top: 7px;
+  font-size: 11px;
+  color: var(--pg-dim);
+}
+@media print {
+  .pg-depthbar { background: #fff !important; border-color: #bbb !important; }
+  .pg-db-list { display: none !important; }
+}
 .pg-root {
   position: relative;
   color: var(--pg-text);
@@ -617,7 +719,7 @@ a:hover { text-decoration: underline; }
 }
 
 </style>
-<script>/*PG-BOOT*/window.PG_BUILD="a0c87248481c";try{var e=JSON.parse(localStorage.getItem("pg-edits")||"null");if(e&&e.build===window.PG_BUILD)window.PG_OVERRIDE=e.data;}catch(x){}</script>
+<script>/*PG-BOOT*/window.PG_BUILD="a0c87248481c";try{var e=JSON.parse(localStorage.getItem("pg-edits")||"null");if(e&&e.build===window.PG_BUILD)window.PG_OVERRIDE=e.data;else if(e&&e.data)window.PG_STALE=e;}catch(x){}</script>
 </head>
 <body>
 
@@ -655,6 +757,7 @@ a:hover { text-decoration: underline; }
 <div class="flow-section" id="sec-pedigree">
   <h3>Complete Pedigree — Every Line on One Chart</h3>
   <div class="flow-hint">Select a card for evidence, sources, and clickable relatives. Use Principal to re-root relationships for any family member, or double-click a card (or use Center on) to explore ancestors and descendants. Drag to pan.</div>
+  <div class="pg-depthbar" id="pg-depthbar" aria-label="Generations depth summary"></div>
 
 <div class="pg-root" id="pg-root">
   <div class="pg-bar">
@@ -946,19 +1049,94 @@ function applyTheme(t){
 try{var savedTheme=localStorage.getItem("pg-theme");if(savedTheme)applyTheme(savedTheme);else applyTheme(document.documentElement.getAttribute("data-theme")||"dark");}catch(x){applyTheme("dark");}
 if(thBtn)thBtn.onclick=function(){var cur=document.documentElement.getAttribute("data-theme")==="light"?"light":"dark";var nxt=cur==="light"?"dark":"light";applyTheme(nxt);try{localStorage.setItem("pg-theme",nxt);}catch(x){}};
 
-/* ── Coverage & Dashboard Stats ── */
+/* ── Coverage, Generations Depth & Dashboard Stats ── */
 var covEl=document.getElementById("source-coverage");
 var statsEl=document.getElementById("pg-stats");
+var depthBarEl=document.getElementById("pg-depthbar");
+function firstYr(d){var m=String(d||"").match(/\b(1[5-9]\d\d|20\d\d)\b/);return m?parseInt(m[1],10):null;}
+function allYrs(d){var ms=String(d||"").match(/\b(1[5-9]\d\d|20\d\d)\b/g);return ms?ms.map(function(x){return parseInt(x,10);}):[];}
+function pedDepthStats(){
+  var maxG=0,minY=null,maxY=null,rows=[];
+  PED.forEach(function(id){
+    var p=P[id];if(p.g>maxG)maxG=p.g;
+    var ys=allYrs(p.d);ys.forEach(function(y){if(minY==null||y<minY)minY=y;if(maxY==null||y>maxY)maxY=y;});
+  });
+  for(var g=0;g<=maxG;g++){
+    var ids=PED.filter(function(id){return P[id].g===g;});
+    var ok=0,doc=0,open=[],earliest=null;
+    ids.forEach(function(id){
+      var p=P[id];
+      if(p.st==="ok")ok++;else if(p.st==="doc")doc++;
+      if(!p.f||!p.m)open.push(id);
+      var y=firstYr(p.d);if(y!=null&&(earliest==null||y<earliest))earliest=y;
+    });
+    rows.push({g:g,total:ids.length,ok:ok,doc:doc,open:open,earliest:earliest});
+  }
+  return {maxG:maxG,count:maxG+1,minY:minY,maxY:maxY,rows:rows};
+}
+function renderDepthBar(){
+  if(!depthBarEl)return;
+  var ds=pedDepthStats(),spanTxt=ds.minY!=null&&ds.maxY!=null?("c. "+ds.minY+"\u2013"+ds.maxY):"";
+  depthBarEl.textContent="";
+  var head=el("div","pg-db-head");
+  head.appendChild(el("span","pg-db-title","Generations Depth: "+ds.count+" gens (G0\u2013G"+ds.maxG+")"+(spanTxt?" \u00b7 "+spanTxt:"")));
+  head.appendChild(el("span","pg-db-span","Click a generation with open ends to inspect & jump to missing parents"));
+  depthBarEl.appendChild(head);
+  var grid=el("div","pg-db-grid");
+  var listBox=el("div","pg-db-list");listBox.hidden=true;
+  var activeG=null,pills=[];
+  function showOpenFor(row,pill){
+    if(activeG===row.g){activeG=null;listBox.hidden=true;pill.setAttribute("aria-pressed","false");return;}
+    activeG=row.g;
+    pills.forEach(function(b){b.setAttribute("aria-pressed",b===pill?"true":"false");});
+    listBox.textContent="";
+    listBox.appendChild(el("span","pg-db-list-lbl","G"+row.g+" open parent ends ("+row.open.length+"):"));
+    row.open.forEach(function(id){
+      var p=P[id],miss=(!p.f&&!p.m)?"missing F & M":(!p.f?"missing F":"missing M");
+      var jb=el("button","pg-db-jump",shortName(p.n)+" ("+miss+")");jb.type="button";
+      jb.onclick=function(){jumpToChart(id,"up");};
+      listBox.appendChild(jb);
+    });
+    listBox.hidden=false;
+  }
+  ds.rows.forEach(function(row){
+    var pill=el("button","pg-db-pill"+(row.open.length?"":" no-open"));pill.type="button";
+    pill.setAttribute("aria-pressed","false");
+    var top=el("div","pg-db-g");
+    top.appendChild(el("span",null,"G"+row.g));
+    top.appendChild(el("span","pg-db-yr",row.earliest!=null?String(row.earliest):"\u2014"));
+    pill.appendChild(top);
+    var meta=el("div","pg-db-meta");
+    meta.appendChild(el("span","pg-db-ok",row.ok+" \u2713"));
+    if(row.doc){meta.appendChild(document.createTextNode(" \u00b7 "+row.doc+" doc"));}
+    if(row.open.length){meta.appendChild(document.createTextNode(" \u00b7 "));meta.appendChild(el("span","pg-db-open",row.open.length+" open"));}
+    else{meta.appendChild(document.createTextNode(" \u00b7 complete"));}
+    pill.appendChild(meta);
+    if(row.open.length){
+      pill.title="Inspect "+row.open.length+" open parent end"+(row.open.length===1?"":"s")+" at G"+row.g;
+      pill.onclick=function(){showOpenFor(row,pill);};
+    }else{
+      pill.title="All "+row.total+" ancestor"+(row.total===1?"":"s")+" at G"+row.g+" have both parents recorded";
+    }
+    pills.push(pill);grid.appendChild(pill);
+  });
+  depthBarEl.appendChild(grid);
+  depthBarEl.appendChild(listBox);
+  depthBarEl.appendChild(el("div","pg-db-note","Colonial New England branch (42 entries, 1500s\u20131805) is kept separate \u2014 not linked to direct pedigree (Note 29)."));
+}
 (function(){
   var tot=ORDER.length,okn=ORDER.filter(function(id){return P[id].st==="ok";}).length;
   var withSrc=ORDER.filter(function(id){return P[id].sources&&P[id].sources.length;}).length;
   var openPed=PED.filter(function(id){var p=P[id];return !p.f||!p.m;}).length;
-  if(covEl)covEl.textContent=tot+" people · "+okn+" confirmed ("+Math.round(okn*100/tot)+"%) · "+withSrc+" with item-level citations · "+PED.length+" on direct pedigree";
+  var ds=pedDepthStats(),spanTxt=ds.minY!=null&&ds.maxY!=null?("c. "+ds.minY+"\u2013"+ds.maxY):"";
+  var depthVal=ds.count+" gens (G0\u2013G"+ds.maxG+")";
+  if(covEl)covEl.textContent=tot+" people \u00b7 "+okn+" confirmed ("+Math.round(okn*100/tot)+"%) \u00b7 "+withSrc+" with item-level citations \u00b7 "+PED.length+" on direct pedigree \u00b7 "+depthVal+(spanTxt?" \u00b7 "+spanTxt:"");
   if(statsEl){
     statsEl.textContent="";
     [
       ["People in Tree",String(tot),(tot-okn)+" unconfirmed or external"],
       ["Confirmed",okn+" ("+Math.round(okn*100/tot)+"%)","Reunion book, records & family"],
+      ["Generations Depth",depthVal,(spanTxt?spanTxt+" \u00b7 ":"")+PED.length+" direct ancestors"],
       ["Direct Pedigree",String(PED.length),openPed+" open parent end"+(openPed===1?"":"s")],
       ["Item-Level Sources",String(withSrc),(tot-withSrc)+" without item citation"]
     ].forEach(function(item){
@@ -969,6 +1147,7 @@ var statsEl=document.getElementById("pg-stats");
       statsEl.appendChild(c);
     });
   }
+  renderDepthBar();
 })();
 
 /* ── Pedigree Layout & Rendering ── */
@@ -1683,10 +1862,28 @@ window.addEventListener('beforeprint', expandForPrint);
 .pge-linkrow{display:flex;gap:6px;align-items:center}
 .pge-linkrow input{flex:1;min-width:0}
 .pge-linkrow button{flex:none}
-.pge-err{color:var(--pg-bad,var(--orange,#c2570c));margin-top:8px;font-size:12px}
+.pge-err{color:var(--pg-bad,var(--orange,#c2570c));margin-top:8px;font-size:12px;outline:none}
+.pge-err-flash{padding:8px 10px;border-radius:7px;border:1px solid var(--pg-bad,var(--orange,#c2570c));background:var(--pg-bg,var(--bg,#fff));animation:pgeFlash .6s ease}
+.pge-err-quick{margin-top:6px;display:inline-block;font-size:12px;padding:4px 9px;border-radius:5px;border:1px solid var(--pg-gold,var(--gold,#b88a1e));color:var(--pg-text,var(--text,#111));background:var(--pg-surface,var(--card,#fff));cursor:pointer}
+.pge-err-quick:hover{background:var(--pg-gold,var(--gold,#b88a1e));color:var(--pg-on,#0e1217)}
+@keyframes pgeFlash{0%,100%{box-shadow:0 0 0 0 rgba(240,136,62,0)}40%{box-shadow:0 0 0 3px rgba(240,136,62,.45)}}
+.pge-save-note{margin:6px 0 0;font-size:11.5px;color:var(--pg-dim,var(--text-dim,#666))}
+.pge-steps{flex-basis:100%;margin-top:4px;padding:8px 12px;border-radius:8px;border:1px solid var(--pg-gold,var(--gold,#b88a1e));background:var(--pg-surface,var(--card,#fff));color:var(--pg-text,var(--text,#111));font-size:12px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.pge-steps strong{color:var(--pg-gold,var(--gold,#b88a1e));font-weight:600}
+.pge-steps ol{margin:0;padding-left:18px;display:flex;flex-wrap:wrap;gap:4px 18px}
+.pge-steps li{margin:0}
+.pge-steps button{margin-left:auto;padding:3px 9px;font-size:11.5px}
+.pge-msg-link{margin-left:6px;padding:2px 8px;font-size:11.5px;border-radius:5px;border:1px solid var(--pg-gold,var(--gold,#b88a1e));background:var(--pg-surface,var(--card,#fff));color:var(--pg-text,var(--text,#111));cursor:pointer}
 .pge-modal{position:fixed;z-index:60;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.55);padding:16px}
 .pge-modal>div{width:min(760px,100%);max-height:90vh;display:flex;flex-direction:column;gap:10px;box-sizing:border-box;padding:16px;border-radius:10px;background:var(--pg-surface,var(--card,#fff));color:var(--pg-text,var(--text,#111));border:1px solid var(--pg-line,var(--border,#999));font-family:Rubik,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:13px}
 .pge-modal textarea{flex:1;min-height:260px;width:100%;box-sizing:border-box;font:12px/1.4 ui-monospace,Consolas,monospace;border:1px solid var(--pg-line,var(--border,#999));border-radius:6px;background:var(--pg-bg,var(--bg,#fff));color:var(--pg-text,var(--text,#111));padding:8px}
+.pge-bar .pge-perm{background:var(--pg-gold,var(--gold,#b88a1e));border-color:var(--pg-gold,var(--gold,#b88a1e));color:var(--pg-on,#0e1217);font-weight:500}
+.pge-bar .pge-perm[disabled]{opacity:.55;cursor:default}
+.pge-alert{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;padding:8px 10px;border-radius:8px;border:1px solid var(--pg-bad,var(--orange,#c2570c));color:var(--pg-text,var(--text,#111));background:var(--pg-bg,var(--bg,#fff))}
+.pge-alert strong{color:var(--pg-bad,var(--orange,#c2570c));font-weight:600}
+.pge-alert span{flex:1 1 260px;min-width:0}
+.pge-note{flex-basis:100%;color:var(--pg-dim,var(--text-dim,#666))}
+.pge-cmd{font:12px ui-monospace,Consolas,monospace;padding:1px 5px;border-radius:4px;border:1px solid var(--pg-line,var(--border,#999))}
 @media print{.pge-bar,.pge-panel,.pge-modal{display:none!important}}
 </style>
 <script>
@@ -1700,35 +1897,109 @@ function isPedigreeId(id,B){B=B||byId();var st=[D.root],seen={};while(st.length)
 function hasDescendant(ancId,targetId){var st=[ancId],seen={};while(st.length){var cur=st.pop();if(seen[cur])continue;seen[cur]=1;var ks=kidsOf(cur);for(var i=0;i<ks.length;i++){if(ks[i].id===targetId)return true;st.push(ks[i].id);}}return false;}
 function el(t,a,txt){var e=document.createElement(t);if(a)for(var k in a){if(k==='class')e.className=a[k];else e.setAttribute(k,a[k]);}if(txt!=null)e.textContent=txt;return e;}
 function slug(s){var b=(s||'person').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,22)||'person',i=b,n=2,m=byId();while(m[i]){i=b+'-'+n;n++;}return i;}
-function store(){try{localStorage.setItem(KEY,JSON.stringify({build:window.PG_BUILD||'',data:D}));return true;}catch(e){return false;}}
+function readRec(){try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){return null;}}
+var REC0=readRec(),CUR=!!(REC0&&REC0.build===(window.PG_BUILD||'')),CHG=CUR?(REC0.changes||(EDITED?1:0)):0,EXP=CUR?(REC0.exported||0):0,SAVED=CUR?(REC0.saved||0):0;
+function writeRec(){try{localStorage.setItem(KEY,JSON.stringify({build:window.PG_BUILD||'',data:D,changes:CHG,saved:SAVED,exported:EXP}));return true;}catch(e){return false;}}
+function store(){CHG++;SAVED=Date.now();EXP=0;return writeRec();}
+function markExported(){if(!EDITED)return;EXP=Date.now();writeRec();status();}
+function hhmm(t){var d=new Date(t);return d.toLocaleDateString()+' '+d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});}
 /* ---------- toolbar ---------- */
 var host=document.querySelector('.wrap')||document.querySelector('.container')||document.body;
 var bar=el('div',{'class':'pge-bar',role:'toolbar','aria-label':'Edit the family data'});
 var bEdit=el('button',{type:'button','aria-pressed':'false'},'Edit mode');
+var bPerm=el('button',{type:'button','class':'pge-perm',title:'Write your edits into the master family-data.json'},'Save permanently');
 var bData=el('button',{type:'button'},'Export data file');
 var bGed=el('button',{type:'button'},'Export GEDCOM');
 var bImp=el('button',{type:'button'},'Import data file');
 var fIn=el('input',{type:'file',accept:'.json,application/json',hidden:''});
 var bDrop=el('button',{type:'button'},'Discard edits');
 var msg=el('span',{'class':'pge-msg','aria-live':'polite'});
-[bEdit,bData,bGed,bImp,bDrop,fIn,msg].forEach(function(x){bar.appendChild(x);});
+[bEdit,bPerm,bData,bGed,bImp,bDrop,fIn,msg].forEach(function(x){bar.appendChild(x);});
 host.insertBefore(bar,host.firstChild);
-function status(){bDrop.hidden=!EDITED;msg.className='pge-msg'+(EDITED?' warn':'');msg.textContent=EDITED?'This page shows edits saved in this browser only. Export the data file, save it over family-data.json and run build.py to keep them.':(ON?'Edit mode: select any person on the chart or in the family groups.':'');}
+function status(){bDrop.hidden=!EDITED;bPerm.disabled=!EDITED;var pend=EDITED&&!EXP;msg.className='pge-msg'+(pend?' warn':'');msg.textContent='';
+ if(pend){msg.appendChild(document.createTextNode((CHG>1?CHG+' changes are':(CHG===1?'1 change is':'Your changes are'))+' saved in this browser only. '));
+  var ql=el('button',{type:'button','class':'pge-msg-link'},'Save permanently');ql.onclick=function(){bPerm.click();};msg.appendChild(ql);
+  msg.appendChild(document.createTextNode(' before the pages are rebuilt, or they will be hidden.'));}
+ else if(EDITED)msg.textContent='Saved to family-data.json '+hhmm(EXP)+'. Run python build.py in the Genealogy folder to update every copy.';
+ else msg.textContent=ON?'Edit mode: select any person on the chart or in the family groups.':'';}
 status();
+window.addEventListener('beforeunload',function(e){if(EDITED&&!EXP){e.preventDefault();e.returnValue='';}});
 bEdit.onclick=function(){ON=!ON;bEdit.setAttribute('aria-pressed',ON?'true':'false');document.body.classList.toggle('pge-on',ON);status();};
 bDrop.onclick=function(){try{localStorage.removeItem(KEY);}catch(e){}location.reload();};
 bImp.onclick=function(){fIn.click();};
 fIn.onchange=function(){var f=fIn.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d.people||!d.people.length)throw new Error('no "people" list');D=d;EDITED=true;if(store())location.reload();else showText('Imported, but this browser will not keep it','family-data.json',fileText());}catch(e){msg.className='pge-msg warn';msg.textContent='That file could not be read as family data: '+e.message;}};r.readAsText(f);};
 /* ---------- export ---------- */
 function fileText(){var keys=Object.keys(D).filter(function(k){return k!=='people';}),o=['{'];keys.forEach(function(k){o.push(' '+JSON.stringify(k)+': '+JSON.stringify(D[k])+',');});o.push(' "people": [');o.push(D.people.map(function(p){return '  '+JSON.stringify(p);}).join(',\n'));o.push(' ]');o.push('}');return o.join('\n')+'\n';}
-function showText(title,name,text){var m=el('div',{'class':'pge-modal',role:'dialog','aria-modal':'true','aria-label':title}),b=el('div');m.appendChild(b);b.appendChild(el('strong',null,title));
+function showText(title,name,text,onSaved){var m=el('div',{'class':'pge-modal',role:'dialog','aria-modal':'true','aria-label':title}),b=el('div');m.appendChild(b);b.appendChild(el('strong',null,title));
 b.appendChild(el('span',{'class':'pge-msg'},'File name: '+name+'. Download saves it directly where your browser allows; otherwise copy the text into a file with that name.'));
 var ta=el('textarea',{readonly:'',spellcheck:'false'});ta.value=text;b.appendChild(ta);var acts=el('div',{'class':'pge-acts'});
-var dl=el('button',{type:'button','class':'pge-primary'},'Download');dl.onclick=function(){try{var u=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'})),a=el('a',{href:u,download:name});document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},4000);}catch(e){}};
-var cp=el('button',{type:'button'},'Copy');cp.onclick=function(){var done=function(){cp.textContent='Copied';};try{navigator.clipboard.writeText(text).then(done,function(){ta.focus();ta.select();});}catch(e){ta.focus();ta.select();}};
+var dl=el('button',{type:'button','class':'pge-primary'},'Download');dl.onclick=function(){try{var u=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'})),a=el('a',{href:u,download:name});document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},4000);if(onSaved)onSaved();}catch(e){}};
+var cp=el('button',{type:'button'},'Copy');cp.onclick=function(){var done=function(){cp.textContent='Copied';if(onSaved)onSaved();};try{navigator.clipboard.writeText(text).then(done,function(){ta.focus();ta.select();});}catch(e){ta.focus();ta.select();}};
 var cl=el('button',{type:'button'},'Close');cl.onclick=function(){m.remove();};
 [dl,cp,cl].forEach(function(x){acts.appendChild(x);});b.appendChild(acts);m.addEventListener('keydown',function(e){if(e.key==='Escape')m.remove();});document.body.appendChild(m);dl.focus();}
-bData.onclick=function(){showText('Export data file','family-data.json',fileText());};
+bData.onclick=function(){showText('Export data file','family-data.json',fileText(),markExported);};
+/* ---------- Save permanently: write straight into the master family-data.json ---------- */
+function idb(){return new Promise(function(res,rej){try{var r=indexedDB.open('pg-files',1);r.onupgradeneeded=function(){r.result.createObjectStore('h');};r.onsuccess=function(){res(r.result);};r.onerror=function(){rej(r.error);};}catch(e){rej(e);}});}
+function hGet(){return idb().then(function(db){return new Promise(function(res){var q=db.transaction('h').objectStore('h').get('data');q.onsuccess=function(){res(q.result||null);};q.onerror=function(){res(null);};});}).catch(function(){return null;});}
+function hPut(h){return idb().then(function(db){return new Promise(function(res){var t=db.transaction('h','readwrite');t.objectStore('h').put(h,'data');t.oncomplete=function(){res(true);};t.onerror=function(){res(false);};});}).catch(function(){return false;});}
+var stepsEl=null;
+function showSteps(where){
+ if(stepsEl){stepsEl.remove();stepsEl=null;}
+ stepsEl=el('div',{'class':'pge-steps',role:'status'});
+ stepsEl.appendChild(el('strong',null,'Saved ('+where+'). Next steps:'));
+ var ol=el('ol');
+ ['Replace Genealogy\\family-data.json','Run python build.py','Push / re-upload to GitHub & Claude'].forEach(function(s){
+  var li=el('li');li.textContent=s;ol.appendChild(li);
+ });
+ stepsEl.appendChild(ol);
+ var x=el('button',{type:'button'},'Dismiss');x.onclick=function(){stepsEl.remove();stepsEl=null;};stepsEl.appendChild(x);
+ bar.appendChild(stepsEl);
+}
+function savedMsg(where){msg.className='pge-msg';msg.textContent='Saved '+(CHG===1?'1 change':CHG+' changes')+' to '+where+'.';showSteps(where);}
+function fallbackSave(text){
+ var autoOk=false;
+ try{
+  var u=URL.createObjectURL(new Blob([text],{type:'application/json;charset=utf-8'})),a=el('a',{href:u,download:'family-data.json'});
+  document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},4000);
+  autoOk=true;
+ }catch(e){}
+ if(autoOk){
+  EXP=Date.now();writeRec();bDrop.hidden=false;savedMsg('downloaded family-data.json');
+ }
+ showText('Save permanently — family-data.json','family-data.json',text,function(){EXP=Date.now();writeRec();bDrop.hidden=false;savedMsg('family-data.json');});
+}
+bPerm.onclick=function(){if(!EDITED)return;var text=fileText();
+ if(!window.showSaveFilePicker){fallbackSave(text);return;}
+ bPerm.disabled=true;var prev=bPerm.textContent;bPerm.textContent='Saving…';
+ var finish=function(){bPerm.textContent=prev;bPerm.disabled=!EDITED;};
+ hGet().then(function(h){
+  if(!h)return null;
+  return (h.queryPermission?h.queryPermission({mode:'readwrite'}):Promise.resolve('granted')).then(function(st){return st==='granted'?st:(h.requestPermission?h.requestPermission({mode:'readwrite'}):'denied');}).then(function(st){return st==='granted'?h:null;}).catch(function(){return null;});
+ }).then(function(h){
+  if(h)return h;
+  return window.showSaveFilePicker({suggestedName:'family-data.json',types:[{description:'Family data',accept:{'application/json':['.json']}}]}).then(function(nh){hPut(nh);return nh;});
+ }).then(function(h){return h.createWritable().then(function(w){return w.write(new Blob([text],{type:'application/json'})).then(function(){return w.close();});}).then(function(){return h;});
+ }).then(function(h){EXP=Date.now();writeRec();finish();bDrop.hidden=false;savedMsg(h.name+(h.name==='family-data.json'?'':' (choose Genealogy\\family-data.json next time)'));
+ }).catch(function(e){finish();if(e&&e.name==='AbortError'){status();return;}fallbackSave(text);});
+};
+/* ---------- warning: edits from an earlier build that were never saved permanently ---------- */
+(function(){var st=window.PG_STALE;
+ if(!st){var r=readRec();if(r&&r.data&&r.data.people&&r.build!==(window.PG_BUILD||''))st=r;}
+ if(!st||!st.data||!st.data.people)return;
+ if(st.exported){try{localStorage.removeItem(KEY);}catch(e){}var n=el('div',{'class':'pge-note'},'The pages were rebuilt after your last Save permanently, so the browser copy of those edits was cleared.');bar.appendChild(n);setTimeout(function(){n.remove();},12000);return;}
+ var box=el('div',{'class':'pge-alert',role:'alert'}),txt=el('span');
+ txt.appendChild(el('strong',null,'Unexported browser edits from an earlier build were found. '));
+ txt.appendChild(document.createTextNode('They are hidden so they don\u2019t overwrite the newer master data.'+(st.saved?' (Saved '+hhmm(st.saved)+(st.changes?', '+st.changes+' change'+(st.changes===1?'':'s'):'')+')':'')));
+ box.appendChild(txt);
+ var oldText=function(){var keep=D;D=st.data;var t=fileText();D=keep;return t;};
+ var bDl=el('button',{type:'button','class':'pge-perm'},'Export old edits (JSON)');
+ bDl.onclick=function(){showText('Edits from an earlier build','family-data-unsaved-edits.json',oldText());};
+ var bUse=el('button',{type:'button'},'Show them instead');bUse.title='Replaces this build’s data with the older edited copy (newer changes from the rebuild would be hidden)';
+ bUse.onclick=function(){if(bUse.dataset.sure!=='1'){bUse.dataset.sure='1';bUse.textContent='This hides changes made by the rebuild. Click again';return;}try{localStorage.setItem(KEY,JSON.stringify({build:window.PG_BUILD||'',data:st.data,changes:st.changes||1,saved:st.saved||Date.now(),exported:0}));}catch(e){}location.reload();};
+ var bForget=el('button',{type:'button'},'Dismiss & clear old edits');
+ bForget.onclick=function(){if(bForget.dataset.sure!=='1'){bForget.dataset.sure='1';bForget.textContent='Clear old edits for good? Click again';return;}try{localStorage.removeItem(KEY);}catch(e){}box.remove();};
+ [bDl,bUse,bForget].forEach(function(x){box.appendChild(x);});bar.appendChild(box);
+})();
 bGed.onclick=function(){showText('Export GEDCOM','Wimberly-Family.ged',gedcom());};
 /* ---------- GEDCOM (same rules as export_gedcom.py) ---------- */
 var MON=['January','February','March','April','May','June','July','August','September','October','November','December'],SUF=['jr','jr.','sr','sr.','ii','iii','iv','v'];
@@ -1771,23 +2042,29 @@ function open(id){var B=byId(),p=B[id];if(!p)return;close();panel=el('div',{'cla
  var iSrc=field(f,'Sources (one per line)',el('textarea'));iSrc.value=(p.sources||[]).join('\n');
  var par=[p.father,p.mother].concat(p.parents||[]).filter(Boolean).map(function(k){return B[k]?B[k].name:k;});
  f.appendChild(el('p',{'class':'pge-sub'},'Parents: '+(par.length?par.join(' · '):'none recorded')+' · Children: '+kidsOf(id).length));
- var err=el('div',{'class':'pge-err','aria-live':'assertive'});f.appendChild(err);
+ var err=el('div',{'class':'pge-err','aria-live':'assertive',tabindex:'-1'});f.appendChild(err);
  var acts=el('div',{'class':'pge-acts'});f.appendChild(acts);
  var bSave=el('button',{type:'submit','class':'pge-primary'},'Save');var bKid=el('button',{type:'button'},'Add child');var bSpouse=el('button',{type:'button'},'Add spouse');var bDel=el('button',{type:'button','class':'pge-danger'},'Delete');var bX=el('button',{type:'button'},'Cancel');
  [bSave,bKid,bSpouse,bDel,bX].forEach(function(x){acts.appendChild(x);});
+ f.appendChild(el('p',{'class':'pge-save-note'},'Save writes to this browser; adding a parent opens the new placeholder automatically.'));
  /* Parent management box */
  var pbox=el('div',{'class':'pge-box'});pbox.appendChild(el('div',{'class':'pge-box-h'},'Parents & Lineage'));
  var pBtns=el('div',{'class':'pge-acts'});pBtns.style.marginTop='4px';
+ function doAddFather(){var nid=slug('father-of-'+id);D.people.push({id:nid,name:'Father of '+p.name,dates:'Deceased',sex:'M',status:'no',added:true,src:'Added on the page'});p.father=nid;try{sessionStorage.setItem('pge-open',nid);}catch(e){}commit();}
+ function doAddMother(){var nid=slug('mother-of-'+id);D.people.push({id:nid,name:'Mother of '+p.name,dates:'Deceased',sex:'F',status:'no',added:true,src:'Added on the page'});p.mother=nid;try{sessionStorage.setItem('pge-open',nid);}catch(e){}commit();}
+ function doAddParent(){var nid=slug('parent-of-'+id);D.people.push({id:nid,name:'Parent of '+p.name,status:'no',added:true,rel:'Parent of '+p.name,src:'Added on the page'});p.parents=(p.parents||[]).concat([nid]);try{sessionStorage.setItem('pge-open',nid);}catch(e){}commit();}
  if(anc){
   var bAddF=el('button',{type:'button'},p.father?'Father set':'+ Add Father');if(p.father)bAddF.disabled=true;
   var bAddM=el('button',{type:'button'},p.mother?'Mother set':'+ Add Mother');if(p.mother)bAddM.disabled=true;
-  bAddF.onclick=function(){if(!apply())return;var nid=slug('father-of-'+id);D.people.push({id:nid,name:'Father of '+p.name,dates:'Deceased',sex:'M',status:'no',added:true,src:'Added on the page'});p.father=nid;try{sessionStorage.setItem('pge-open',nid);}catch(e){}commit();};
-  bAddM.onclick=function(){if(!apply())return;var nid=slug('mother-of-'+id);D.people.push({id:nid,name:'Mother of '+p.name,dates:'Deceased',sex:'F',status:'no',added:true,src:'Added on the page'});p.mother=nid;try{sessionStorage.setItem('pge-open',nid);}catch(e){}commit();};
+  bAddF.onclick=function(){if(!apply()){sayQuick('Finish editing '+p.name+'\u2019s Name/fields first, or click Cancel before adding a parent.',doAddFather,'Create parent without saving changes above');return;}doAddFather();};
+  bAddM.onclick=function(){if(!apply()){sayQuick('Finish editing '+p.name+'\u2019s Name/fields first, or click Cancel before adding a parent.',doAddMother,'Create parent without saving changes above');return;}doAddMother();};
   pBtns.appendChild(bAddF);pBtns.appendChild(bAddM);
+  pbox.appendChild(el('p',{'class':'pge-sub'},'Direct pedigree person: parents use + Add Father / + Add Mother (each joins the chart with Sex + Dates). Non-pedigree family-group people use + Add New Parent.'));
  }else{
   var bAddP=el('button',{type:'button'},'+ Add New Parent');
-  bAddP.onclick=function(){if(!apply())return;var nid=slug('parent-of-'+id);D.people.push({id:nid,name:'Parent of '+p.name,status:'no',added:true,rel:'Parent of '+p.name,src:'Added on the page'});p.parents=(p.parents||[]).concat([nid]);try{sessionStorage.setItem('pge-open',nid);}catch(e){}commit();};
+  bAddP.onclick=function(){if(!apply()){sayQuick('Finish editing '+p.name+'\u2019s Name/fields first, or click Cancel before adding a parent.',doAddParent,'Create parent without saving changes above');return;}doAddParent();};
   pBtns.appendChild(bAddP);
+  pbox.appendChild(el('p',{'class':'pge-sub'},'Family-group person (not on the direct pedigree): use + Add New Parent. Direct-pedigree ancestors instead use + Add Father / + Add Mother.'));
  }
  pbox.appendChild(pBtns);
  var linkLab=el('label',{'for':'pge-link-parent'},'Link existing person as parent');pbox.appendChild(linkLab);
@@ -1802,33 +2079,39 @@ function open(id){var B=byId(),p=B[id];if(!p)return;close();panel=el('div',{'cla
  var iLink=el('input',{id:'pge-link-parent',type:'text',list:dlId,placeholder:'Type name or id...',autocomplete:'off'});
  var bLink=el('button',{type:'button'},'Link');
  linkRow.appendChild(iLink);linkRow.appendChild(bLink);pbox.appendChild(linkRow);
- bLink.onclick=function(){
-  if(!apply())return;
+ function doLink(){
   var raw=(iLink.value||'').trim().toLowerCase(),pid=pickMap[raw];
   if(!pid){var hits=D.people.filter(function(q){return q.id!==id&&q.name.toLowerCase()===raw;});if(hits.length===1)pid=hits[0].id;}
-  if(!pid||!B[pid]){err.textContent='Select an existing person from the list.';return;}
-  if(pid===id||hasDescendant(id,pid)){err.textContent='Cannot link '+B[pid].name+': that would create a parent-child loop.';return;}
+  if(!pid||!B[pid]){say('Select an existing person from the list.');return;}
+  if(pid===id||hasDescendant(id,pid)){say('Cannot link '+B[pid].name+': that would create a parent-child loop.');return;}
   if(anc){
    var cand=B[pid];
-   if(cand.sex!=='M'&&cand.sex!=='F'){err.textContent=cand.name+' needs sex M or F before joining the direct pedigree.';return;}
-   if(!cand.dates){err.textContent=cand.name+' needs dates (e.g. "Deceased") before joining the direct pedigree.';return;}
+   if(cand.sex!=='M'&&cand.sex!=='F'){say(cand.name+' needs sex M or F before joining the direct pedigree.');return;}
+   if(!cand.dates){say(cand.name+' needs dates (e.g. "Deceased") before joining the direct pedigree.');return;}
    var takenBy=D.people.find(function(q){return q.id!==id&&(q.father===pid||q.mother===pid);});
-   if(takenBy){err.textContent=cand.name+' is already a direct pedigree parent of '+takenBy.name+'.';return;}
-   if(cand.sex==='M'){if(p.father){err.textContent='Father is already set.';return;}p.father=pid;}
-   else{if(p.mother){err.textContent='Mother is already set.';return;}p.mother=pid;}
+   if(takenBy){say(cand.name+' is already a direct pedigree parent of '+takenBy.name+'.');return;}
+   if(cand.sex==='M'){if(p.father){say('Father is already set.');return;}p.father=pid;}
+   else{if(p.mother){say('Mother is already set.');return;}p.mother=pid;}
    delete cand.parents;
   }else{
    p.parents=p.parents||[];if(p.parents.indexOf(pid)<0)p.parents.push(pid);
   }
   commit();
+ }
+ bLink.onclick=function(){
+  if(!apply()){sayQuick('Finish editing '+p.name+'\u2019s Name/fields first, or click Cancel before linking a parent.',doLink,'Link parent without saving changes above');return;}
+  doLink();
  };
  f.appendChild(pbox);
 
- function apply(){var n=iName.value.trim();if(!n){err.textContent='A name is required.';return false;}if(anc&&!iSex.value){err.textContent='People on the pedigree chart need a sex.';return false;}if(anc&&!iDates.value.trim()){err.textContent='People on the pedigree chart need dates (use "Deceased" or "Living" if unknown).';return false;}
+ function flashErr(){err.classList.remove('pge-err-flash');void err.offsetWidth;err.classList.add('pge-err-flash');try{err.scrollIntoView({block:'center',behavior:'smooth'});err.focus();}catch(e){}}
+ function say(t){err.textContent=t;flashErr();}
+ function sayQuick(t,fn,label){err.textContent='';err.appendChild(el('div',null,t));if(fn){var qb=el('button',{type:'button','class':'pge-err-quick'},label);qb.onclick=fn;err.appendChild(qb);}flashErr();}
+ function apply(){err.textContent='';err.classList.remove('pge-err-flash');var n=iName.value.trim();if(!n){say('A name is required.');return false;}if(anc&&!iSex.value){say('People on the pedigree chart need a sex.');return false;}if(anc&&!iDates.value.trim()){say('People on the pedigree chart need dates (use "Deceased" or "Living" if unknown).');return false;}
   p.name=n;['dates','spouse','note'].forEach(function(k,i){var v=[iDates,iSp,iNote][i].value.trim();if(v)p[k]=v;else delete p[k];});if(iSex.value)p.sex=iSex.value;else delete p.sex;p.status=iSt.value;
   if(iRel){var r=iRel.value.trim();if(r)p.rel=r;else delete p.rel;}var s=iSrc.value.split('\n').map(function(x){return x.trim();}).filter(Boolean);if(s.length)p.sources=s;else delete p.sources;
-  if(!(p.parents&&p.parents.length)&&!p.father&&!p.mother&&!p.rel&&id!==D.root){err.textContent='This person has no parents; add relationship wording so they stay connected.';return false;}return true;}
- function commit(){EDITED=true;if(store())location.reload();else{status();close();showText('This browser will not keep edits; save this file now','family-data.json',fileText());}}
+  if(!anc&&!(p.parents&&p.parents.length)&&!p.father&&!p.mother&&!p.rel&&id!==D.root&&!kidsOf(id).length){say('This person has no parents or children; add relationship wording so they stay connected.');return false;}return true;}
+ function commit(){EDITED=true;if(store())location.reload();else{status();close();showText('This browser will not keep edits; save this file now','family-data.json',fileText(),markExported);}}
  f.onsubmit=function(e){e.preventDefault();if(apply())commit();};
  bKid.onclick=function(){if(!apply())return;var nid=slug('new-child-of-'+id);D.people.push({id:nid,name:'New person',parents:[id],status:'no',added:true,src:'Added on the page'});try{sessionStorage.setItem('pge-open',nid);}catch(e){}commit();};
  bSpouse.onclick=function(){if(!apply())return;var nid=slug('spouse-of-'+id);var spSex=p.sex==='M'?'F':p.sex==='F'?'M':'';var rec={id:nid,name:'Spouse of '+p.name,status:'no',added:true,rel:'Spouse of '+p.name,src:'Added on the page'};if(spSex)rec.sex=spSex;D.people.push(rec);p.spouse=p.spouse?(p.spouse+'; '+rec.name):rec.name;try{sessionStorage.setItem('pge-open',nid);}catch(e){}commit();};
